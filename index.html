@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 31 — مختبر الهندسة الصناعية وبحوث العمليات | Industrial Engineering &amp; Operations Research Lab</title>
+<link rel="canonical" href="https://murtaza-omr.github.io/lab-industrial-operations/">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-industrial-operations/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LAB 31 — Industrial Engineering &amp; Operations Research Lab">
+<meta property="og:description" content="Interactive bilingual university lab: Erlang-C queues, EOQ/EPQ inventory, SPC quality, line balancing &amp; OEE, linear programming, strict CSV forecasting. Developer Mortada.">
+<meta name="theme-color" content="#050914">
+<meta name="author" content="Developer Mortada / المطور مرتضى">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23ef4444'/%3E%3Ccircle cx='36' cy='44' r='9' fill='white'/%3E%3Ccircle cx='64' cy='44' r='9' fill='white'/%3E%3Ccircle cx='36' cy='46' r='4' fill='%23111827'/%3E%3Ccircle cx='64' cy='46' r='4' fill='%23111827'/%3E%3C/svg%3E">
+<meta name="description" content="LAB 31 bilingual industrial engineering lab: Erlang-C queues, EOQ/EPQ inventory, SPC Cp/Cpk, line balancing and OEE, linear programming, strict CSV forecasting. Educational only. Developer Mortada.">
+<style>
+:root{--bg:#050914;--bg2:#0a1226;--card:rgba(16,28,54,.72);--card2:rgba(20,36,68,.85);--line:rgba(125,211,252,.28);--txt:#eef6ff;--mut:#a9bedd;--em:#34d399;--cy:#7dd3fc;--vi:#c084fc;--amber:#fbbf24}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 600px at 85% -10%,rgba(192,132,252,.22),transparent 60%),radial-gradient(900px 550px at 8% 0%,rgba(52,211,153,.16),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2) 45%,var(--bg));color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 90px;position:relative;z-index:1}
+a{color:var(--cy)}:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:6px}
+#scrollProg{position:fixed;top:0;inset-inline-start:0;height:4px;width:0;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi));z-index:70}
+.topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 4px}
+.brand{font-weight:800;letter-spacing:.06em;font-size:.86rem;color:var(--cy)}.brand small{display:block;color:var(--mut);letter-spacing:0;font-weight:600}
+.langbtns{display:flex;gap:8px}
+button{cursor:pointer;border:1px solid var(--line);background:linear-gradient(120deg,rgba(52,211,153,.25),rgba(125,211,252,.25),rgba(192,132,252,.28),rgba(52,211,153,.25));background-size:220% 100%;color:var(--txt);border-radius:12px;padding:9px 16px;font:inherit;font-weight:700;animation:flow 7s linear infinite;transition:transform .18s,box-shadow .18s;min-height:44px}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(125,211,252,.28)}
+button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--em)}
+@keyframes flow{to{background-position:220% 0}}
+.hero{position:relative;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(8,15,34,.78);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 42px rgba(125,211,252,.14)}
+.hero::before{content:"";position:absolute;inset:0;padding:2px;border-radius:24px;background:conic-gradient(from var(--ang,0deg),var(--em),var(--cy),var(--vi),var(--em));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spinang 9s linear infinite;pointer-events:none}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}@keyframes spinang{to{--ang:360deg}}
+#heroCanvas{display:block;width:100%;height:300px}
+.heroTxt{padding:6px 22px 22px;text-align:center}
+h1{margin:4px 0 6px;font-size:clamp(1.7rem,5.4vw,3.1rem);line-height:1.25;background:linear-gradient(100deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite;filter:drop-shadow(0 0 14px rgba(125,211,252,.35))}
+.sub{color:var(--mut);max-width:900px;margin:0 auto}.credit{font-weight:800;color:var(--em);margin-top:10px}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+nav.toc a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:rgba(16,28,54,.7);font-size:.9rem;font-weight:700}
+nav.toc a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(52,211,153,.3)}
+section.card,.dash{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:18px 0;backdrop-filter:blur(14px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.38);position:relative;overflow:hidden}
+section.card::before,.dash::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--em),var(--cy),var(--vi),var(--em));background-size:220% 100%;animation:flow 6s linear infinite}
+h2{margin:2px 0 8px;font-size:clamp(1.2rem,3.4vw,1.6rem);display:flex;align-items:center;gap:10px}
+h2 .ic{flex:0 0 auto;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(125,211,252,.14);border:1px solid var(--line)}
+h2 svg{width:24px;height:24px;stroke:var(--cy);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(8deg)}}
+.desc{color:var(--mut);margin:4px 0 10px}
+.eq{direction:ltr;text-align:center;font-family:Georgia,"Times New Roman",serif;background:rgba(5,10,24,.65);border:1px dashed rgba(125,211,252,.4);border-radius:12px;padding:9px 12px;margin:10px 0;color:#d9f6ff;overflow-x:auto;white-space:nowrap}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:12px 0}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}.field label{font-weight:700;font-size:.92rem}.field .unit{color:var(--mut);font-weight:600;font-size:.82rem}
+input,select,textarea{min-width:0;background:rgba(5,10,24,.82);color:var(--txt);border:1.5px solid #7dd3fc;border-radius:10px;padding:9px 11px;font:inherit;width:100%}
+input:focus,textarea:focus{border-color:var(--em);box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:10px;margin:12px 0}
+.res{background:var(--card2);border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:10px 13px}
+.res .k{color:var(--mut);font-size:.86rem;font-weight:700}
+.res .v{font-size:1.2rem;font-weight:800;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.res .u,.kpi .u{color:var(--mut);font-size:.82rem;font-weight:700}
+.warn{border:1px solid rgba(251,191,36,.55);background:rgba(251,191,36,.1);color:#fde68a;border-radius:12px;padding:9px 13px;margin:10px 0}
+.warn:empty{position:absolute;width:1px;height:1px;margin:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.note{color:var(--mut);font-size:.92rem;border-inline-start:3px solid var(--vi);padding-inline-start:11px;margin:10px 0}
+canvas.chart{display:block;width:100%;height:235px;background:rgba(5,10,24,.55);border:1px solid rgba(125,211,252,.2);border-radius:14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px;margin:12px 0}
+.kpi{background:var(--card2);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:12px;position:relative;overflow:hidden;animation:pulseGlow 4.5s ease-in-out infinite}
+.kpi:nth-child(3n){animation-delay:1.2s}.kpi:nth-child(3n+1){animation-delay:2.1s}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 rgba(125,211,252,0)}50%{box-shadow:0 0 20px rgba(125,211,252,.32)}}
+.kpi .k{color:var(--mut);font-size:.82rem;font-weight:800;min-height:2.4em}
+.kpi .v{font-size:1.26rem;font-weight:900;background:linear-gradient(100deg,#a7f3d0,var(--cy),#e9d5ff);-webkit-background-clip:text;background-clip:text;color:transparent;word-break:break-word}
+.kpi.changed{animation:kpiPop .65s ease}@keyframes kpiPop{0%{transform:scale(1)}35%{transform:scale(1.06)}100%{transform:scale(1)}}
+.log{background:rgba(5,10,24,.6);border:1px solid rgba(125,211,252,.2);border-radius:14px;padding:10px 16px;max-height:170px;overflow:auto}
+.log li{margin:4px 0;color:var(--mut);font-size:.92rem}.log time{color:var(--cy);font-weight:700}
+.tblWrap{overflow-x:auto;border:1px solid rgba(125,211,252,.22);border-radius:14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:.9rem}
+th,td{padding:7px 10px;border-bottom:1px solid rgba(125,211,252,.15);text-align:start;white-space:nowrap}
+th{color:var(--cy);background:rgba(10,20,44,.85)}
+textarea{min-height:150px;direction:ltr;text-align:left;font-family:ui-monospace,Consolas,monospace;font-size:16px}
+.btnRow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;color:var(--mut);text-align:center}
+footer .big{color:var(--txt);font-weight:800}
+.skip{position:absolute;inset-inline-start:10px;top:-60px;z-index:80;background:#0a1226;padding:10px 16px;border-radius:10px}.skip:focus{top:10px}
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:radial-gradient(circle at 32% 28%,#fca5a5,#ef4444 45%,#991b1b 100%);box-shadow:0 12px 30px rgba(239,68,68,.5);z-index:60;display:grid;place-items:center;padding:0;animation:none}
+#sabBtn:hover{transform:scale(1.07)}
+.eyes{display:flex;gap:11px}.eye{width:15px;height:19px;background:#fff;border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.pupil{width:7px;height:9px;background:#111827;border-radius:50%;transition:transform .08s linear}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:16px;width:min(92vw,390px);max-height:min(72vh,600px);display:none;flex-direction:column;background:rgba(8,15,34,.97);border:1px solid var(--line);border-radius:20px;z-index:61;box-shadow:0 22px 55px rgba(0,0,0,.6);overflow:hidden}
+#sabPanel.open{display:flex;animation:sabIn .3s ease}@keyframes sabIn{from{opacity:.35;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+#sabHead{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:linear-gradient(100deg,rgba(239,68,68,.35),rgba(192,132,252,.3));font-weight:900}
+#sabClose{padding:8px 14px;min-width:44px;border-radius:9px}
+#sabQuick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
+#sabQuick button{font-size:.82rem;padding:10px 12px;border-radius:999px}
+#sabMsgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:9px;min-height:150px}
+.msg{max-width:88%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word}
+.msg.user{align-self:flex-end;background:rgba(52,211,153,.24);border:1px solid rgba(52,211,153,.45)}
+.msg.bot{align-self:flex-start;background:rgba(125,211,252,.15);border:1px solid rgba(125,211,252,.35)}
+#sabForm{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}#sabForm input{flex:1}
+@media (max-width:560px){.wrap{padding:10px 9px 90px}.brand{font-size:.76rem}#heroCanvas{height:230px}.heroTxt{padding:4px 12px 16px}section.card,.dash{padding:13px}.kpis{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}canvas.chart{height:205px}}
+footer a,.heroTxt a{display:inline-block;padding:10px 4px;min-height:44px}
+label:focus-within{outline:3px solid var(--amber);outline-offset:2px}
+.visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (forced-colors:active){h1,.res .v,.kpi .v{color:CanvasText;background:none;-webkit-text-fill-color:CanvasText}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="scrollProg" aria-hidden="true"></div>
+<a class="skip" href="#main" data-ar="تخطَّ إلى المحتوى" data-en="Skip to content">تخطَّ إلى المحتوى</a>
+<div class="wrap">
+<header class="topbar">
+ <div class="brand">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS<small data-ar="LAB 31 · الهندسة الصناعية وبحوث العمليات" data-en="LAB 31 · Industrial Engineering &amp; Operations Research">LAB 31 · الهندسة الصناعية وبحوث العمليات</small></div>
+ <div class="langbtns" role="group" aria-label="Language">
+  <button id="langAr" type="button" aria-pressed="true">العربية</button>
+  <button id="langEn" type="button" aria-pressed="false">English</button>
+ </div>
+</header>
+<div class="hero">
+ <canvas id="heroCanvas" aria-hidden="true"></canvas>
+ <div class="heroTxt">
+  <h1 data-ar="مختبر الهندسة الصناعية وبحوث العمليات" data-en="Industrial Engineering &amp; Operations Research Lab">مختبر الهندسة الصناعية وبحوث العمليات</h1>
+  <p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: طوابير M/M/c بإرلانغ-C، مخزون EOQ/EPQ ومخزون أمان وبائع صحف، ضبط جودة إحصائي Cp/Cpk وخرائط-p، موازنة خط إنتاج وOEE، برمجة خطية بمتغيرين، وتنبؤ طلب من CSV بتحقق صارم. النماذج التقريبية موسومة وحدودها موثقة — تعليمي فقط، لا اعتماد إنتاج أو جودة أو استثمار." data-en="An interactive university lab with real calculations: M/M/c Erlang-C queues, EOQ/EPQ inventory with safety stock and newsvendor, statistical process control Cp/Cpk and p-charts, line balancing and OEE, two-variable linear programming, and strict CSV demand forecasting. Approximations are labelled with documented limits — educational only, not production, quality or investment certification.">مختبر جامعي تفاعلي بحسابات حقيقية: طوابير M/M/c بإرلانغ-C، مخزون EOQ/EPQ ومخزون أمان وبائع صحف، ضبط جودة إحصائي Cp/Cpk وخرائط-p، موازنة خط إنتاج وOEE، برمجة خطية بمتغيرين، وتنبؤ طلب من CSV بتحقق صارم. النماذج التقريبية موسومة وحدودها موثقة — تعليمي فقط، لا اعتماد إنتاج أو جودة أو استثمار.</p>
+  <p class="credit"><span data-ar="المطور مرتضى" data-en="Developer Mortada">المطور مرتضى</span> / Developer: MURTAZA</p>
+  <p><a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة للمختبرات" data-en="Unified labs platform">المنصة الموحدة للمختبرات</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+ </div>
+</div>
+<nav class="toc" aria-label="Sections">
+ <a href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+ <a href="#queue" data-ar="١ الطوابير" data-en="1 Queues">١ الطوابير</a>
+ <a href="#inventory" data-ar="٢ المخزون" data-en="2 Inventory">٢ المخزون</a>
+ <a href="#quality" data-ar="٣ الجودة SPC" data-en="3 Quality SPC">٣ الجودة SPC</a>
+ <a href="#line" data-ar="٤ الخط وOEE" data-en="4 Line &amp; OEE">٤ الخط وOEE</a>
+ <a href="#lp" data-ar="٥ برمجة خطية" data-en="5 Linear programming">٥ برمجة خطية</a>
+ <a href="#forecast" data-ar="٦ تنبؤ CSV" data-en="6 CSV forecast">٦ تنبؤ CSV</a>
+ <a href="#refs" data-ar="المعادلات والحدود" data-en="Equations &amp; limits">المعادلات والحدود</a>
+</nav>
+<main id="main">
+<div class="dash" id="dashboard">
+ <h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></span><span data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</span></h2>
+ <p class="desc" data-ar="١٢ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً." data-en="12 indicators computed live from the six sections below — change any value and the dashboard and charts update instantly.">١٢ مؤشراً محسوباً لحظياً من مدخلات الأقسام الستة أدناه — غيّر أي قيمة وتتحدث اللوحة والرسوم فوراً.</p>
+ <div class="kpis" id="kpis"></div>
+ <div class="btnRow">
+  <button id="expJson" type="button" data-ar="تصدير JSON" data-en="Export JSON">تصدير JSON</button>
+  <button id="expCsv" type="button" data-ar="تصدير CSV" data-en="Export CSV">تصدير CSV</button>
+ </div>
+ <h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+ <ul class="log" id="eventLog" aria-live="polite"></ul>
+</div>
+<section class="card" id="queue" aria-labelledby="queue-title">
+<h2 id="queue-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="12" r="2.4"/><path d="M7.4 12h2.2M14.4 12h2.2M5 5v3M12 5v3M19 5v3"/></svg></span><span data-ar="١ — طوابير M/M/c (إرلانغ-C)" data-en="1 — M/M/c queues (Erlang-C)">١ — طوابير M/M/c (إرلانغ-C)</span></h2>
+<p class="desc" data-ar="وصول بواسون وخدمة أسّية وc خادماً متوازياً وطابور غير محدود: احتمال الانتظار ومتوسطات الطابور والنظام ومستوى الخدمة، مع تقريب Allen–Cunneen الموسوم لتباين عام." data-en="Poisson arrivals, exponential service, c parallel servers and an unlimited queue: waiting probability, queue and system averages and service level, plus the labelled Allen–Cunneen approximation for general variability.">وصول بواسون وخدمة أسّية وc خادماً متوازياً وطابور غير محدود: احتمال الانتظار ومتوسطات الطابور والنظام ومستوى الخدمة، مع تقريب Allen–Cunneen الموسوم لتباين عام.</p>
+<div class="eq">a=λ/μ · ρ=a/c · Pw=Erlang-C(a,c) · Lq=Pw·ρ/(1−ρ) · Wq=Lq/λ · P(Wq&gt;t)=Pw·e<sup>−(cμ−λ)t</sup></div>
+<div class="ctl"><div class="field"><label for="qLam"><span data-ar="معدل الوصول λ" data-en="Arrival rate λ">معدل الوصول λ</span> <span class="unit" data-ar="/ساعة" data-en="/h">/ساعة</span></label><input id="qLam" type="number" value="18" step="any" ></div><div class="field"><label for="qMu"><span data-ar="معدل خدمة الخادم μ" data-en="Service rate per server μ">معدل خدمة الخادم μ</span> <span class="unit" data-ar="/ساعة" data-en="/h">/ساعة</span></label><input id="qMu" type="number" value="6" step="any" ></div><div class="field"><label for="qC"><span data-ar="عدد الخوادم c" data-en="Servers c">عدد الخوادم c</span> <span class="unit"></span></label><input id="qC" type="number" value="4" step="1" ></div><div class="field"><label for="qT"><span data-ar="عتبة الانتظار t" data-en="Waiting threshold t">عتبة الانتظار t</span> <span class="unit" data-ar="دقيقة" data-en="min">دقيقة</span></label><input id="qT" type="number" value="5" step="any" ></div><div class="field"><label for="qCa"><span data-ar="معامل تباين الوصول Ca" data-en="Arrival variability Ca">معامل تباين الوصول Ca</span> <span class="unit"></span></label><input id="qCa" type="number" value="1" step="any" ></div><div class="field"><label for="qCs"><span data-ar="معامل تباين الخدمة Cs" data-en="Service variability Cs">معامل تباين الخدمة Cs</span> <span class="unit"></span></label><input id="qCs" type="number" value="1" step="any" ></div></div>
+
+<div class="warn" id="qWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="الاستغلال ρ" data-en="Utilisation ρ">الاستغلال ρ</div><div class="v" id="rRho">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="احتمال الانتظار Pw" data-en="Wait probability Pw">احتمال الانتظار Pw</div><div class="v" id="rPw">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="متوسط في الطابور Lq" data-en="Mean in queue Lq">متوسط في الطابور Lq</div><div class="v" id="rLq">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="متوسط انتظار Wq" data-en="Mean wait Wq">متوسط انتظار Wq</div><div class="v" id="rWq">—</div><div class="u" data-ar="دقيقة" data-en="min">دقيقة</div></div><div class="res"><div class="k" data-ar="متوسط في النظام L" data-en="Mean in system L">متوسط في النظام L</div><div class="v" id="rL">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="متوسط زمن النظام W" data-en="Mean system time W">متوسط زمن النظام W</div><div class="v" id="rW">—</div><div class="u" data-ar="دقيقة" data-en="min">دقيقة</div></div><div class="res"><div class="k" data-ar="مستوى خدمة خلال t" data-en="Service level within t">مستوى خدمة خلال t</div><div class="v" id="rSL">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="Wq تقريب Allen–Cunneen (موسوم)" data-en="Wq Allen–Cunneen approx. (labelled)">Wq تقريب Allen–Cunneen (موسوم)</div><div class="v" id="rWqAC">—</div><div class="u" data-ar="دقيقة" data-en="min">دقيقة</div></div></div>
+<canvas class="chart" id="chartQueue"></canvas>
+<p class="note" data-ar="حدود النموذج: M/M/c يفترض وصولاً بواسون وخدمة أسّية واستقراراً ρ<1 وطابوراً غير محدود ولا أولويات ولا ترك. تقريب Allen–Cunneen تقدير لا نتيجة دقيقة. عند ρ≥1 لا يوجد متوسط مستقر." data-en="Model limits: M/M/c assumes Poisson arrivals, exponential service, stability ρ<1, unlimited queue, no priorities or abandonment. Allen–Cunneen is an estimate, not exact. At ρ≥1 no steady-state mean exists.">حدود النموذج: M/M/c يفترض وصولاً بواسون وخدمة أسّية واستقراراً ρ<1 وطابوراً غير محدود ولا أولويات ولا ترك. تقريب Allen–Cunneen تقدير لا نتيجة دقيقة. عند ρ≥1 لا يوجد متوسط مستقر.</p>
+</section>
+<section class="card" id="inventory" aria-labelledby="inventory-title">
+<h2 id="inventory-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-4 9 4v8l-9 4-9-4zM3 8l9 4 9-4M12 12v8"/></svg></span><span data-ar="٢ — المخزون: EOQ/EPQ ومخزون أمان وبائع صحف" data-en="2 — Inventory: EOQ/EPQ, safety stock &amp; newsvendor">٢ — المخزون: EOQ/EPQ ومخزون أمان وبائع صحف</span></h2>
+<p class="desc" data-ar="كمية طلب اقتصادية وإنتاجية، نقطة إعادة طلب بمستوى خدمة دورة، وكمية بائع صحف لفترة واحدة بنسبة حرجة وتوزيع طبيعي للطلب." data-en="Economic order and production quantities, a cycle-service reorder point, and a single-period newsvendor quantity from the critical fractile under normal demand.">كمية طلب اقتصادية وإنتاجية، نقطة إعادة طلب بمستوى خدمة دورة، وكمية بائع صحف لفترة واحدة بنسبة حرجة وتوزيع طبيعي للطلب.</p>
+<div class="eq">EOQ=√(2DS/H) · EPQ=√(2DS/(H(1−D/p))) · ROP=dL+z·σ<sub>d</sub>√L · CR=Cu/(Cu+Co)</div>
+<div class="ctl"><div class="field"><label for="iD"><span data-ar="الطلب السنوي D" data-en="Annual demand D">الطلب السنوي D</span> <span class="unit" data-ar="وحدة/سنة" data-en="units/yr">وحدة/سنة</span></label><input id="iD" type="number" value="12000" step="any" ></div><div class="field"><label for="iS"><span data-ar="كلفة الطلب S" data-en="Order cost S">كلفة الطلب S</span> <span class="unit" data-ar="$/طلب" data-en="$/order">$/طلب</span></label><input id="iS" type="number" value="75" step="any" ></div><div class="field"><label for="iH"><span data-ar="كلفة الاحتفاظ H" data-en="Holding cost H">كلفة الاحتفاظ H</span> <span class="unit" data-ar="$/وحدة/سنة" data-en="$/unit/yr">$/وحدة/سنة</span></label><input id="iH" type="number" value="2.4" step="any" ></div><div class="field"><label for="iUnit"><span data-ar="كلفة الوحدة" data-en="Unit cost">كلفة الوحدة</span> <span class="unit" data-ar="$" data-en="$">$</span></label><input id="iUnit" type="number" value="12" step="any" ></div><div class="field"><label for="iLead"><span data-ar="زمن التوريد L" data-en="Lead time L">زمن التوريد L</span> <span class="unit" data-ar="يوم" data-en="days">يوم</span></label><input id="iLead" type="number" value="7" step="any" ></div><div class="field"><label for="iSd"><span data-ar="انحراف الطلب اليومي σd" data-en="Daily demand sd σd">انحراف الطلب اليومي σd</span> <span class="unit" data-ar="وحدة/يوم" data-en="units/day">وحدة/يوم</span></label><input id="iSd" type="number" value="8" step="any" ></div><div class="field"><label for="iSL"><span data-ar="مستوى خدمة الدورة" data-en="Cycle service level">مستوى خدمة الدورة</span> <span class="unit" data-ar="%" data-en="%">%</span></label><input id="iSL" type="number" value="95" step="any" ></div><div class="field"><label for="iP"><span data-ar="معدل الإنتاج السنوي p" data-en="Annual production rate p">معدل الإنتاج السنوي p</span> <span class="unit" data-ar="وحدة/سنة" data-en="units/yr">وحدة/سنة</span></label><input id="iP" type="number" value="30000" step="any" ></div><div class="field"><label for="iNvMean"><span data-ar="متوسط طلب الفترة (بائع صحف)" data-en="Period demand mean (newsvendor)">متوسط طلب الفترة (بائع صحف)</span> <span class="unit" data-ar="وحدة" data-en="units">وحدة</span></label><input id="iNvMean" type="number" value="500" step="any" ></div><div class="field"><label for="iNvSd"><span data-ar="انحراف طلب الفترة" data-en="Period demand sd">انحراف طلب الفترة</span> <span class="unit" data-ar="وحدة" data-en="units">وحدة</span></label><input id="iNvSd" type="number" value="120" step="any" ></div><div class="field"><label for="iCu"><span data-ar="كلفة النقص Cu" data-en="Underage cost Cu">كلفة النقص Cu</span> <span class="unit" data-ar="$/وحدة" data-en="$/unit">$/وحدة</span></label><input id="iCu" type="number" value="18" step="any" ></div><div class="field"><label for="iCo"><span data-ar="كلفة الفائض Co" data-en="Overage cost Co">كلفة الفائض Co</span> <span class="unit" data-ar="$/وحدة" data-en="$/unit">$/وحدة</span></label><input id="iCo" type="number" value="7" step="any" ></div></div>
+
+<div class="warn" id="iWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="EOQ" data-en="EOQ">EOQ</div><div class="v" id="rEOQ">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="طلبات/سنة" data-en="Orders/year">طلبات/سنة</div><div class="v" id="rOrders">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="طول الدورة" data-en="Cycle length">طول الدورة</div><div class="v" id="rCycle">—</div><div class="u" data-ar="يوم" data-en="days">يوم</div></div><div class="res"><div class="k" data-ar="كلفة طلب+احتفاظ سنوية" data-en="Annual order+holding cost">كلفة طلب+احتفاظ سنوية</div><div class="v" id="rInvCost">—</div><div class="u" data-ar="$" data-en="$">$</div></div><div class="res"><div class="k" data-ar="الكلفة السنوية مع الشراء" data-en="Annual cost incl. purchase">الكلفة السنوية مع الشراء</div><div class="v" id="rInvTotal">—</div><div class="u" data-ar="$" data-en="$">$</div></div><div class="res"><div class="k" data-ar="نقطة إعادة الطلب ROP" data-en="Reorder point ROP">نقطة إعادة الطلب ROP</div><div class="v" id="rROP">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="مخزون الأمان" data-en="Safety stock">مخزون الأمان</div><div class="v" id="rSafety">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="EPQ" data-en="EPQ">EPQ</div><div class="v" id="rEPQ">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="كمية بائع الصحف Q*" data-en="Newsvendor Q*">كمية بائع الصحف Q*</div><div class="v" id="rNvQ">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="النسبة الحرجة" data-en="Critical fractile">النسبة الحرجة</div><div class="v" id="rNvCR">—</div><div class="u"></div></div></div>
+<canvas class="chart" id="chartInv"></canvas>
+<p class="note" data-ar="حدود النموذج: EOQ يفترض طلباً ثابتاً وتوريداً فورياً ولا خصومات كمية ولا نفاداً؛ مخزون الأمان يفترض طلباً يومياً طبيعياً مستقلاً وزمن توريد ثابتاً؛ بائع الصحف فترة واحدة وطلب طبيعي. السنة 365 يوماً هنا." data-en="Model limits: EOQ assumes constant demand, instant replenishment, no quantity discounts or stockouts; safety stock assumes independent normal daily demand and fixed lead time; newsvendor is single-period normal demand. A year is 365 days here.">حدود النموذج: EOQ يفترض طلباً ثابتاً وتوريداً فورياً ولا خصومات كمية ولا نفاداً؛ مخزون الأمان يفترض طلباً يومياً طبيعياً مستقلاً وزمن توريد ثابتاً؛ بائع الصحف فترة واحدة وطلب طبيعي. السنة 365 يوماً هنا.</p>
+</section>
+<section class="card" id="quality" aria-labelledby="quality-title">
+<h2 id="quality-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M6 15c2-6 4-8 6-8s4 2 6 8M9 19v-4M15 19v-4"/></svg></span><span data-ar="٣ — ضبط الجودة الإحصائي SPC" data-en="3 — Statistical process control (SPC)">٣ — ضبط الجودة الإحصائي SPC</span></h2>
+<p class="desc" data-ar="قدرة عملية Cp/Cpk ونسبة معيب ppm بافتراض طبيعية، حدود خريطة X̄ وحدود خريطة-p، ومتوسط طول تشغيل إنذار كاذب لقاعدة 3σ." data-en="Process capability Cp/Cpk and defective ppm under normality, X̄-chart and p-chart limits, and the 3σ false-alarm average run length.">قدرة عملية Cp/Cpk ونسبة معيب ppm بافتراض طبيعية، حدود خريطة X̄ وحدود خريطة-p، ومتوسط طول تشغيل إنذار كاذب لقاعدة 3σ.</p>
+<div class="eq">Cp=(USL−LSL)/6σ · Cpk=min(USL−μ, μ−LSL)/3σ · X̄: μ±3σ/√n · p: p̄±3√(p̄(1−p̄)/n)</div>
+<div class="ctl"><div class="field"><label for="sUSL"><span data-ar="حد المواصفة الأعلى USL" data-en="Upper spec limit USL">حد المواصفة الأعلى USL</span> <span class="unit"></span></label><input id="sUSL" type="number" value="10.2" step="any" ></div><div class="field"><label for="sLSL"><span data-ar="حد المواصفة الأدنى LSL" data-en="Lower spec limit LSL">حد المواصفة الأدنى LSL</span> <span class="unit"></span></label><input id="sLSL" type="number" value="9.8" step="any" ></div><div class="field"><label for="sMean"><span data-ar="متوسط العملية μ" data-en="Process mean μ">متوسط العملية μ</span> <span class="unit"></span></label><input id="sMean" type="number" value="10.02" step="any" ></div><div class="field"><label for="sSd"><span data-ar="انحراف العملية σ" data-en="Process sd σ">انحراف العملية σ</span> <span class="unit"></span></label><input id="sSd" type="number" value="0.05" step="any" ></div><div class="field"><label for="sN"><span data-ar="حجم المجموعة الفرعية n" data-en="Subgroup size n">حجم المجموعة الفرعية n</span> <span class="unit"></span></label><input id="sN" type="number" value="5" step="1" ></div><div class="field"><label for="sPbar"><span data-ar="نسبة العيب الأساسية p̄" data-en="Baseline defective fraction p̄">نسبة العيب الأساسية p̄</span> <span class="unit"></span></label><input id="sPbar" type="number" value="0.02" step="any" ></div><div class="field"><label for="sPn"><span data-ar="حجم عينة خريطة-p" data-en="p-chart sample size">حجم عينة خريطة-p</span> <span class="unit"></span></label><input id="sPn" type="number" value="200" step="1" ></div></div>
+
+<div class="warn" id="sWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="Cp" data-en="Cp">Cp</div><div class="v" id="rCp">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="Cpk" data-en="Cpk">Cpk</div><div class="v" id="rCpk">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="معيب متوقع" data-en="Expected defective">معيب متوقع</div><div class="v" id="rPpm">—</div><div class="u" data-ar="ppm" data-en="ppm">ppm</div></div><div class="res"><div class="k" data-ar="العائد" data-en="Yield">العائد</div><div class="v" id="rYield">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="حد X̄ الأعلى" data-en="X̄ upper limit">حد X̄ الأعلى</div><div class="v" id="rXU">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="حد X̄ الأدنى" data-en="X̄ lower limit">حد X̄ الأدنى</div><div class="v" id="rXL">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="حد p الأعلى (تقريب طبيعي موسوم)" data-en="p upper limit (labelled normal approx.)">حد p الأعلى</div><div class="v" id="rPU">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="حد p الأدنى (تقريب طبيعي موسوم)" data-en="p lower limit (labelled normal approx.)">حد p الأدنى</div><div class="v" id="rPL">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="ARL₀ لقاعدة X̄ ‏3σ الطبيعية" data-en="ARL₀ for normal X̄ 3σ rule">ARL₀ لقاعدة 3σ</div><div class="v" id="rARL">—</div><div class="u"></div></div></div>
+<canvas class="chart" id="chartQual"></canvas>
+<p class="note" data-ar="حدود النموذج: ppm والعائد يفترضان توزيعاً طبيعياً وعملية مستقرة وσ معروفاً؛ حدود p تقريب طبيعي وقد تُقص عند 0/1؛ Cpk وحده لا يثبت استقرار العملية. لا اعتماد جودة هنا." data-en="Model limits: ppm and yield assume normality, a stable process and known σ; p limits are a normal approximation clipped at 0/1; Cpk alone does not prove stability. No quality certification here.">حدود النموذج: ppm والعائد يفترضان توزيعاً طبيعياً وعملية مستقرة وσ معروفاً؛ حدود p تقريب طبيعي وقد تُقص عند 0/1؛ Cpk وحده لا يثبت استقرار العملية. لا اعتماد جودة هنا.</p>
+</section>
+<section class="card" id="line" aria-labelledby="line-title">
+<h2 id="line-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17h18M6 17V9h4v8M14 17V6h4v11M8 5h.01M16 3h.01"/></svg></span><span data-ar="٤ — موازنة خط الإنتاج وOEE" data-en="4 — Line balancing &amp; OEE">٤ — موازنة خط الإنتاج وOEE</span></h2>
+<p class="desc" data-ar="زمن تاكت من الطلب، محطات نظرية دنيا، كفاءة موازنة بافتراض حمل متوازن موسوم، سعة، وفعالية معدات شاملة OEE من التوفر والأداء والجودة." data-en="Takt time from demand, theoretical minimum stations, balance efficiency under a labelled balanced-load assumption, capacity, and overall equipment effectiveness from availability, performance and quality.">زمن تاكت من الطلب، محطات نظرية دنيا، كفاءة موازنة بافتراض حمل متوازن موسوم، سعة، وفعالية معدات شاملة OEE من التوفر والأداء والجودة.</p>
+<div class="eq">takt=available/demand · N<sub>min</sub>=⌈Σt/takt⌉ · OEE=A×P×Q</div>
+<div class="ctl"><div class="field"><label for="lAvail"><span data-ar="الوقت المتاح/وردية" data-en="Available time/shift">الوقت المتاح/وردية</span> <span class="unit" data-ar="دقيقة" data-en="min">دقيقة</span></label><input id="lAvail" type="number" value="450" step="any" ></div><div class="field"><label for="lDemand"><span data-ar="طلب/وردية" data-en="Demand/shift">طلب/وردية</span> <span class="unit" data-ar="وحدة" data-en="units">وحدة</span></label><input id="lDemand" type="number" value="180" step="any" ></div><div class="field"><label for="lTasks"><span data-ar="أزمنة المهام مفصولة بفواصل" data-en="Task times, comma-separated">أزمنة المهام مفصولة بفواصل</span> <span class="unit" data-ar="ثانية" data-en="s">ثانية</span></label><input id="lTasks" type="text" value="42,38,55,47,36,50,44"></div><div class="field"><label for="lStations"><span data-ar="عدد المحطات" data-en="Stations">عدد المحطات</span> <span class="unit"></span></label><input id="lStations" type="number" value="4" step="1" ></div><div class="field"><label for="lPlanned"><span data-ar="زمن إنتاج مخطط" data-en="Planned production time">زمن إنتاج مخطط</span> <span class="unit" data-ar="دقيقة" data-en="min">دقيقة</span></label><input id="lPlanned" type="number" value="450" step="any" ></div><div class="field"><label for="lRun"><span data-ar="زمن تشغيل فعلي" data-en="Actual run time">زمن تشغيل فعلي</span> <span class="unit" data-ar="دقيقة" data-en="min">دقيقة</span></label><input id="lRun" type="number" value="405" step="any" ></div><div class="field"><label for="lIdeal"><span data-ar="زمن دورة مثالي" data-en="Ideal cycle time">زمن دورة مثالي</span> <span class="unit" data-ar="ثانية/وحدة" data-en="s/unit">ثانية/وحدة</span></label><input id="lIdeal" type="number" value="50" step="any" ></div><div class="field"><label for="lTotal"><span data-ar="إنتاج كلي" data-en="Total count">إنتاج كلي</span> <span class="unit" data-ar="وحدة" data-en="units">وحدة</span></label><input id="lTotal" type="number" value="480" step="any" ></div><div class="field"><label for="lGood"><span data-ar="إنتاج جيد" data-en="Good count">إنتاج جيد</span> <span class="unit" data-ar="وحدة" data-en="units">وحدة</span></label><input id="lGood" type="number" value="462" step="any" ></div></div>
+
+<div class="warn" id="lWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="زمن التاكت" data-en="Takt time">زمن التاكت</div><div class="v" id="rTakt">—</div><div class="u" data-ar="ثانية/وحدة" data-en="s/unit">ثانية/وحدة</div></div><div class="res"><div class="k" data-ar="مجموع عمل المهام" data-en="Total task work">مجموع عمل المهام</div><div class="v" id="rWork">—</div><div class="u" data-ar="ثانية" data-en="s">ثانية</div></div><div class="res"><div class="k" data-ar="محطات نظرية دنيا" data-en="Theoretical min stations">محطات نظرية دنيا</div><div class="v" id="rNmin">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="كفاءة موازنة مقابل التاكت (حمل متوازن موسوم)" data-en="Balance efficiency vs takt (labelled balanced load)">كفاءة الموازنة</div><div class="v" id="rEff">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="أطول مهمة (عنق زجاجة مهمة)" data-en="Longest task (task bottleneck)">أطول مهمة (عنق زجاجة مهمة)</div><div class="v" id="rBottle">—</div><div class="u" data-ar="ثانية" data-en="s">ثانية</div></div><div class="res"><div class="k" data-ar="سعة/وردية (حمل متوازن موسوم)" data-en="Capacity/shift (labelled balanced load)">سعة/وردية (حمل متوازن موسوم)</div><div class="v" id="rCap">—</div><div class="u" data-ar="وحدة" data-en="units">وحدة</div></div><div class="res"><div class="k" data-ar="التوفر A" data-en="Availability A">التوفر A</div><div class="v" id="rOA">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="الأداء P" data-en="Performance P">الأداء P</div><div class="v" id="rOP">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="الجودة Q" data-en="Quality Q">الجودة Q</div><div class="v" id="rOQ">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="OEE" data-en="OEE">OEE</div><div class="v" id="rOEE">—</div><div class="u"></div></div></div>
+<canvas class="chart" id="chartLine"></canvas>
+<p class="note" data-ar="حدود النموذج: كفاءة الموازنة والسعة تفترضان إمكان توزيع الحمل بالتساوي على المحطات مع احترام أطول مهمة — التوزيع الفعلي قد يكون أسوأ بسبب الأسبقيات وعدم قابلية تقسيم المهام. OEE فوق 100% يشير لبيانات أو زمن مثالي غير متسق." data-en="Model limits: balance efficiency and capacity assume work can be spread evenly across stations respecting the longest task — real assignment can be worse due to precedence and indivisible tasks. OEE above 100% signals inconsistent data or ideal cycle time.">حدود النموذج: كفاءة الموازنة والسعة تفترضان إمكان توزيع الحمل بالتساوي على المحطات مع احترام أطول مهمة — التوزيع الفعلي قد يكون أسوأ بسبب الأسبقيات وعدم قابلية تقسيم المهام. OEE فوق 100% يشير لبيانات أو زمن مثالي غير متسق.</p>
+</section>
+<section class="card" id="lp" aria-labelledby="lp-title">
+<h2 id="lp-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M7 16l4-7 4 3 4-6"/></svg></span><span data-ar="٥ — برمجة خطية بمتغيرين" data-en="5 — Two-variable linear programming">٥ — برمجة خطية بمتغيرين</span></h2>
+<p class="desc" data-ar="تعظيم c₁x+c₂y تحت قيدين ≤ وx,y≥0 بتعداد رؤوس المنطقة الممكنة بالضبط، مع الرخاوة والقيد الرابط وكشف عدم الحدود في هذه الصيغة غير السالبة." data-en="Maximise c₁x+c₂y under two ≤ constraints and x,y≥0 by exact feasible-vertex enumeration, with slacks, binding constraints and unboundedness detection in this non-negative form.">تعظيم c₁x+c₂y تحت قيدين ≤ وx,y≥0 بتعداد رؤوس المنطقة الممكنة بالضبط، مع الرخاوة والقيد الرابط وكشف عدم الحدود في هذه الصيغة غير السالبة.</p>
+<div class="eq">max c₁x+c₂y · a₁₁x+a₁₂y≤b₁ · a₂₁x+a₂₂y≤b₂ · x,y≥0</div>
+<div class="ctl"><div class="field"><label for="pC1"><span data-ar="معامل الهدف c₁" data-en="Objective c₁">معامل الهدف c₁</span> <span class="unit"></span></label><input id="pC1" type="number" value="40" step="any" ></div><div class="field"><label for="pC2"><span data-ar="معامل الهدف c₂" data-en="Objective c₂">معامل الهدف c₂</span> <span class="unit"></span></label><input id="pC2" type="number" value="30" step="any" ></div><div class="field"><label for="pA11"><span data-ar="a₁₁" data-en="a₁₁">a₁₁</span> <span class="unit"></span></label><input id="pA11" type="number" value="2" step="any" ></div><div class="field"><label for="pA12"><span data-ar="a₁₂" data-en="a₁₂">a₁₂</span> <span class="unit"></span></label><input id="pA12" type="number" value="1" step="any" ></div><div class="field"><label for="pB1"><span data-ar="b₁" data-en="b₁">b₁</span> <span class="unit"></span></label><input id="pB1" type="number" value="100" step="any" ></div><div class="field"><label for="pA21"><span data-ar="a₂₁" data-en="a₂₁">a₂₁</span> <span class="unit"></span></label><input id="pA21" type="number" value="1" step="any" ></div><div class="field"><label for="pA22"><span data-ar="a₂₂" data-en="a₂₂">a₂₂</span> <span class="unit"></span></label><input id="pA22" type="number" value="2" step="any" ></div><div class="field"><label for="pB2"><span data-ar="b₂" data-en="b₂">b₂</span> <span class="unit"></span></label><input id="pB2" type="number" value="80" step="any" ></div></div>
+
+<div class="warn" id="pWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="x* الأمثل" data-en="Optimal x*">x* الأمثل</div><div class="v" id="rLpX">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="y* الأمثل" data-en="Optimal y*">y* الأمثل</div><div class="v" id="rLpY">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="قيمة الهدف Z*" data-en="Objective Z*">قيمة الهدف Z*</div><div class="v" id="rLpZ">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="رخاوة القيد ١" data-en="Constraint 1 slack">رخاوة القيد ١</div><div class="v" id="rSlack1">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="رخاوة القيد ٢" data-en="Constraint 2 slack">رخاوة القيد ٢</div><div class="v" id="rSlack2">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="القيود الرابطة" data-en="Binding constraints">القيود الرابطة</div><div class="v" id="rBinding">—</div><div class="u"></div></div></div>
+<canvas class="chart" id="chartLp"></canvas>
+<p class="note" data-ar="حدود النموذج: متغيران وقيدان فقط وكل المعاملات والحدود غير سالبة في هذه الصيغة التعليمية؛ الحلول الكسرية مسموحة (لا برمجة صحيحة). تعدد الحلول المثلى على حافة يُذكر عند تساوي رأسين." data-en="Model limits: two variables and two constraints only, all coefficients and right-hand sides non-negative in this educational form; fractional solutions allowed (not integer programming). Multiple optima on an edge are noted when two vertices tie.">حدود النموذج: متغيران وقيدان فقط وكل المعاملات والحدود غير سالبة في هذه الصيغة التعليمية؛ الحلول الكسرية مسموحة (لا برمجة صحيحة). تعدد الحلول المثلى على حافة يُذكر عند تساوي رأسين.</p>
+</section>
+<section class="card" id="forecast" aria-labelledby="forecast-title">
+<h2 id="forecast-title"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M6 15l4-4 3 2 5-6"/></svg></span><span data-ar="٦ — تنبؤ الطلب من CSV صارم" data-en="6 — Strict CSV demand forecasting">٦ — تنبؤ الطلب من CSV صارم</span></h2>
+<p class="desc" data-ar="تحقق صارم من الترويسة والصفوف ثم مقارنة تنبؤ خطوة واحدة: ساذج، متوسط متحرك 3، تمهيد أسّي، هولت، واتجاه خطي — RMSE/MAE/MAPE وتنبؤ الفترة التالية." data-en="Strict header and row validation, then one-step forecast comparison: naive, 3-period moving average, exponential smoothing, Holt, and linear trend — RMSE/MAE/MAPE and next-period forecasts.">تحقق صارم من الترويسة والصفوف ثم مقارنة تنبؤ خطوة واحدة: ساذج، متوسط متحرك 3، تمهيد أسّي، هولت، واتجاه خطي — RMSE/MAE/MAPE وتنبؤ الفترة التالية.</p>
+<div class="eq">SES: F<sub>t+1</sub>=αD<sub>t</sub>+(1−α)F<sub>t</sub> · Holt: level+trend · MAPE excludes zero demand</div>
+<div class="ctl"></div>
+<div class="btnRow"><button id="csvSample" type="button" data-ar="تحميل عيّنة اصطناعية موسومة" data-en="Load labelled synthetic sample">تحميل عيّنة اصطناعية موسومة</button>
+<label class="btn" style="display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:rgba(125,211,252,.15)"><span data-ar="استيراد ملف CSV" data-en="Import CSV file">استيراد ملف CSV</span><input id="csvFile" class="visually-hidden" type="file" accept=".csv,text/csv" aria-label="استيراد ملف CSV"></label></div>
+<div class="field"><label for="csvText"><span data-ar="بيانات CSV (period,demand)" data-en="CSV data (period,demand)">بيانات CSV (period,demand)</span></label><textarea id="csvText" spellcheck="false"></textarea></div>
+<div class="ctl"><div class="field"><label for="fAlpha"><span data-ar="ألفا التمهيد α" data-en="Smoothing α">ألفا التمهيد α</span> <span class="unit"></span></label><input id="fAlpha" type="number" value="0.35" step="any" ></div><div class="field"><label for="fBeta"><span data-ar="بيتا هولت β" data-en="Holt β">بيتا هولت β</span> <span class="unit"></span></label><input id="fBeta" type="number" value="0.15" step="any" ></div></div>
+<div class="warn" id="fWarn" role="status" aria-live="polite"></div>
+<div class="results"><div class="res"><div class="k" data-ar="صفوف صالحة" data-en="Valid rows">صفوف صالحة</div><div class="v" id="rCsvN">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="الأفضل بـRMSE" data-en="Best by RMSE">الأفضل بـRMSE</div><div class="v" id="rCsvBest">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="تنبؤ التالي (الأفضل)" data-en="Next forecast (best)">تنبؤ التالي (الأفضل)</div><div class="v" id="rCsvNext">—</div><div class="u"></div></div><div class="res"><div class="k" data-ar="RMSE الأفضل" data-en="Best RMSE">RMSE الأفضل</div><div class="v" id="rCsvRmse">—</div><div class="u"></div></div></div>
+<canvas class="chart" id="chartCsv"></canvas>
+<div class="tblWrap"><table id="fcTable"></table></div>
+<p class="note" data-ar="حدود النموذج: تحقق صارم — ترويسة period,demand فقط، فترات صحيحة متتالية بفارق 1، طلب غير سالب، 5–5000 صف، بلا أعمدة إضافية أو قيم فارغة. العيّنة الافتراضية اصطناعية موسومة. التنبؤ لا يضمن المستقبل." data-en="Model limits: strict validation — period,demand header only, consecutive integer periods (step 1), non-negative demand, 5–5000 rows, no extra columns or blanks. The default sample is labelled synthetic. Forecasts do not guarantee the future.">حدود النموذج: تحقق صارم — ترويسة period,demand فقط، فترات صحيحة متتالية بفارق 1، طلب غير سالب، 5–5000 صف، بلا أعمدة إضافية أو قيم فارغة. العيّنة الافتراضية اصطناعية موسومة. التنبؤ لا يضمن المستقبل.</p>
+</section>
+<section class="card" id="refs">
+<h2><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h13v16H5zM9 8h6M9 12h6M9 16h4"/></svg></span><span data-ar="المعادلات والمراجع وحدود النموذج" data-en="Equations, references &amp; model limits">المعادلات والمراجع وحدود النموذج</span></h2>
+<div class="eq">Erlang-C · EOQ/EPQ · z-service safety stock · newsvendor CR · Cp/Cpk · X̄/p charts · takt · OEE=A·P·Q · LP vertices · SES/Holt</div>
+<p class="desc" data-ar="مراجع تعليمية: Hillier &amp; Lieberman, Introduction to Operations Research؛ Montgomery, Introduction to Statistical Quality Control؛ Heizer, Render &amp; Munson, Operations Management؛ Silver, Pyke &amp; Thomas, Inventory and Production Management in Supply Chains؛ Nakajima, TPM (OEE). كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والتقريبات (Allen–Cunneen، حدود-p الطبيعية، الحمل المتوازن) موسومة صراحة. تعليمي فقط — لا اعتماد إنتاج أو جودة أو سلامة أو استثمار." data-en="Educational references: Hillier &amp; Lieberman, Introduction to Operations Research; Montgomery, Introduction to Statistical Quality Control; Heizer, Render &amp; Munson, Operations Management; Silver, Pyke &amp; Thomas, Inventory and Production Management in Supply Chains; Nakajima, TPM (OEE). Each section states its assumptions and limits beside its results, and approximations (Allen–Cunneen, normal p-limits, balanced load) are explicitly labelled. Educational only — not production, quality, safety or investment certification.">مراجع تعليمية: Hillier &amp; Lieberman, Introduction to Operations Research؛ Montgomery, Introduction to Statistical Quality Control؛ Heizer, Render &amp; Munson, Operations Management؛ Silver, Pyke &amp; Thomas, Inventory and Production Management in Supply Chains؛ Nakajima, TPM (OEE). كل قسم يذكر افتراضاته وحدوده بجانب نتائجه، والتقريبات (Allen–Cunneen، حدود-p الطبيعية، الحمل المتوازن) موسومة صراحة. تعليمي فقط — لا اعتماد إنتاج أو جودة أو سلامة أو استثمار.</p>
+<p class="note" data-ar="طريقة الاستخدام: غيّر أي مدخل فتتحدث النتائج ولوحة التحكم والرسم فوراً؛ الصق CSV أو استورده في قسم التنبؤ؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية." data-en="How to use: change any input and results, dashboard and chart update instantly; paste or import CSV in the forecast section; export JSON/CSV from the dashboard; ask Sabouna AI (the red ball) about any section or your current numbers.">طريقة الاستخدام: غيّر أي مدخل فتتحدث النتائج ولوحة التحكم والرسم فوراً؛ الصق CSV أو استورده في قسم التنبؤ؛ صدّر JSON/CSV من اللوحة؛ واسأل صابونة AI (الكرة الحمراء) عن أي قسم أو عن أرقامك الحالية.</p>
+</section>
+</main>
+<footer>
+<p class="big"><span data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</span> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 31</p>
+<p><span data-ar="للتواصل" data-en="Contact">للتواصل</span>: Instagram <a href="https://instagram.com/hd34">@hd34</a> · <a href="tel:+17633422732">+17633422732</a> · <a href="tel:+447576061496">+447576061496</a></p>
+<p><a href="https://murtaza-omr.github.io/lab-industrial-operations/" data-ar="رابط المعاينة" data-en="Live preview">رابط المعاينة</a> · <a href="https://github.com/Murtaza-omr/lab-industrial-operations" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+</footer>
+</div>
+<button id="sabBtn" type="button" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eyes" aria-hidden="true"><span class="eye"><span class="pupil"></span></span><span class="eye"><span class="pupil"></span></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+ <div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button id="sabClose" type="button" aria-label="Close">✕</button></div>
+ <div id="sabQuick"></div>
+ <div id="sabMsgs" aria-live="polite"></div>
+ <form id="sabForm"><input id="sabInput" autocomplete="off" aria-label="اسأل صابونة AI"><button type="submit" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const S={};
+const T={
+ ar:{invalid:"قيمة غير صالحة — راجع المدخلات المظللة بالأقسام.",ready:"المختبر جاهز — كل المؤشرات محسوبة من المدخلات الحالية.",changed:"حُدّثت الحسابات",exported:"صُدّر الملف",lang:"بُدّلت اللغة إلى العربية",csvOk:"قُبل CSV وحُسب التنبؤ",csvBad:"رُفض CSV: ",ask:"اسأل صابونة عن المختبر…",thinking:"صابونة تفكر…",unavail:"خدمة صابونة العامة غير متاحة الآن — اسألني عن أقسام المختبر وأرقامك الحالية وسأجيب محلياً.",hello:"أهلاً! أنا صابونة AI. اسألني عن الطوابير أو المخزون أو الجودة أو OEE أو البرمجة الخطية أو التنبؤ، أو عن أرقامك الحالية في اللوحة."},
+ en:{invalid:"Invalid value — check the section inputs.",ready:"Lab ready — every indicator is computed from the current inputs.",changed:"Calculations updated",exported:"File exported",lang:"Language switched to English",csvOk:"CSV accepted and forecast computed",csvBad:"CSV rejected: ",ask:"Ask Sabouna about the lab…",thinking:"Sabouna is thinking…",unavail:"The general Sabouna service is unavailable right now — ask me about the lab sections or your current numbers and I will answer locally.",hello:"Hi! I am Sabouna AI. Ask me about queues, inventory, quality, OEE, linear programming or forecasting, or about your current dashboard numbers."}
+};
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(Math.abs(x)>=1e15)return x.toExponential(3);if(d!==undefined&&Math.abs(x)<10000)return x.toFixed(d);if(Math.abs(x)>=10000)return x.toLocaleString("en-US",{maximumFractionDigits:0});if(Math.abs(x)>=100)return x.toFixed(1);if(Math.abs(x)>=1)return x.toFixed(2);if(x!==0&&Math.abs(x)<0.0005)return x.toExponential(2);return x.toFixed(3)}
+function pct(x,d=1){if(!isFinite(x))return "—";const v=100*x;if(!isFinite(v))return "—";const dd=(v>99.9&&v<100)||(v<0.1&&v>0)?3:d;return v.toFixed(dd)+"%"}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)?v:NaN}
+function set(id,txt){const e=$(id);if(e)e.textContent=txt}
+function log(msg){const li=document.createElement("li");const t=document.createElement("time");t.textContent=new Date().toLocaleTimeString(lang==="ar"?"ar-EG":"en-GB");li.append(t,document.createTextNode(" "+msg));const ul=$("eventLog");ul.prepend(li);while(ul.children.length>30)ul.lastChild.remove()}
+function erf(x){const s=x<0?-1:1;x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y}
+function normCDF(x){return 0.5*(1+erf(x/Math.SQRT2))}
+function normInv(p){if(p<=0)return -Infinity;if(p>=1)return Infinity;const a=[-3.969683028665376e1,2.209460984245205e2,-2.759285104469687e2,1.383577518672690e2,-3.066479806614716e1,2.506628277459239],b=[-5.447609879822406e1,1.615858368580409e2,-1.556989798598866e2,6.680131188771972e1,-1.328068155288572e1],c=[-7.784894002430293e-3,-3.223964580411365e-1,-2.400758277161838, -2.549732539343734,4.374664141464968,2.938163982698783],d=[7.784695709041462e-3,3.224671290700398e-1,2.445134137142996,3.754408661907416];const pl=0.02425;let q,r;if(p<pl){q=Math.sqrt(-2*Math.log(p));return (((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}if(p<=1-pl){q=p-0.5;r=q*q;return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1)}q=Math.sqrt(-2*Math.log(1-p));return -(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1)}
+function tx(ar,en){return lang==="ar"?ar:en}
+function warn(id,msg){$(id).textContent=msg||""}
+function chart(id,series,xlab,ylab,markers){
+ const cv=$(id);if(!cv)return;const dpr=Math.min(devicePixelRatio||1,1.5);const W=cv.clientWidth||600,H=cv.clientHeight||235;
+ cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ let pts=[];series.forEach(s=>pts.push(...s.pts));if(markers)pts.push(...markers.map(m=>[m[0],m[1]]));
+ pts=pts.filter(p=>isFinite(p[0])&&isFinite(p[1]));
+ if(!pts.length){g.fillStyle="#a9bedd";g.font="14px system-ui";g.textAlign="center";g.fillText(lang==="ar"?"لا بيانات صالحة للرسم":"No valid data to chart",W/2,H/2);return}
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;
+ pts.forEach(p=>{if(p[0]<x0)x0=p[0];if(p[0]>x1)x1=p[0];if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]});
+ if(!(series[0]&&series[0].freeBase))y0=Math.min(0,y0);
+ if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;y1+=(y1-y0)*0.08;
+ const L=52,R=12,Tp=14,B=34,pw=W-L-R,ph=H-Tp-B;
+ const X=v=>L+(v-x0)/(x1-x0)*pw,Y=v=>Tp+ph-(v-y0)/(y1-y0)*ph;
+ g.strokeStyle="rgba(125,211,252,.25)";g.fillStyle="#a9bedd";g.font="11px system-ui";g.lineWidth=1;
+ for(let i=0;i<=4;i++){const yv=y0+(y1-y0)*i/4,y=Y(yv);g.beginPath();g.moveTo(L,y);g.lineTo(W-R,y);g.stroke();g.textAlign="right";g.fillText(fmt(yv,2),L-5,y+4);
+  const xv=x0+(x1-x0)*i/4,x=X(xv);g.textAlign="center";g.fillText(fmt(xv,2),x,H-B+16)}
+ g.textAlign="center";g.fillText(xlab,L+pw/2,H-4);g.save();g.translate(13,Tp+ph/2);g.rotate(-Math.PI/2);g.fillText(ylab,0,0);g.restore();
+ const cols=["#34d399","#7dd3fc","#c084fc","#fbbf24","#f472b6"];
+ series.forEach((s,si)=>{g.strokeStyle=s.color||cols[si%5];g.lineWidth=2.4;g.beginPath();let started=false;
+  s.pts.forEach(p=>{if(!isFinite(p[0])||!isFinite(p[1])){started=false;return}const x=X(p[0]),y=Y(p[1]);if(!started){g.moveTo(x,y);started=true}else g.lineTo(x,y)});g.stroke();
+  if(s.dots){g.fillStyle=s.color||cols[si%5];s.pts.forEach(p=>{if(isFinite(p[0])&&isFinite(p[1])){g.beginPath();g.arc(X(p[0]),Y(p[1]),3.4,0,7);g.fill()}})}});
+ if(markers)markers.forEach(m=>{g.fillStyle="#fbbf24";g.beginPath();g.arc(X(m[0]),Y(m[1]),5,0,7);g.fill();g.strokeStyle="#fff";g.stroke()});
+ g.font="11px system-ui";g.textAlign="left";let ly=Tp+12;
+ series.forEach((s,si)=>{if(s.label){g.fillStyle=s.color||cols[si%5];g.fillText("■ "+s.label,L+6,ly);ly+=15}});
+}
+function erlangC(a,c){let sum=0,term=1;for(let n=0;n<c;n++){if(n>0)term*=a/n;sum+=term}const tc=term*a/c;const rho=a/c;const p0=1/(sum+tc/(1-rho));return tc/(1-rho)*p0}
+function calcQueue(){
+ const lam=num("qLam"),mu=num("qMu"),c=num("qC"),t=num("qT"),ca=num("qCa"),cs=num("qCs");
+ S.queue=null;
+ if(!(lam>0&&mu>0&&Number.isInteger(c)&&c>=1&&c<=200&&t>=0&&ca>=0&&cs>=0)){warn("qWarn",T[lang].invalid);["rRho","rPw","rLq","rWq","rL","rW","rSL","rWqAC"].forEach(i=>set(i,"—"));chart("chartQueue",[],tx("λ /ساعة","λ /h"),tx("Wq دقيقة","Wq min"));return}
+ const a=lam/mu,rho=a/c;
+ if(rho>=1){warn("qWarn",lang==="ar"?`غير مستقر: ρ=${fmt(rho)} ≥ 1 — الطابور ينمو بلا حد ولا متوسط مستقر. زد الخوادم أو خفّض الوصول.`:`Unstable: ρ=${fmt(rho)} ≥ 1 — the queue grows without bound and no steady-state mean exists. Add servers or reduce arrivals.`);
+  set("rRho",pct(rho));["rPw","rLq","rWq","rL","rW","rSL","rWqAC"].forEach(i=>set(i,"—"));S.queue={lam,mu,c,rho,stable:false};chart("chartQueue",[],tx("λ /ساعة","λ /h"),tx("Wq دقيقة","Wq min"));return}
+ warn("qWarn",rho>0.9?(lang==="ar"?"تنبيه: استغلال فوق 90% — الانتظار حساس جداً لأي زيادة صغيرة في الوصول.":"Warning: utilisation above 90% — waiting is very sensitive to small arrival increases."):"");
+ const pw=erlangC(a,c),lq=pw*rho/(1-rho),wq=lq/lam*60,L=lq+a,W=wq+60/mu;
+ const sl=1-pw*Math.exp(-(c*mu-lam)*t/60);
+ const wqAC=wq*(ca*ca+cs*cs)/2;
+ S.queue={lam,mu,c,rho,pw,lq,wqMin:wq,L,wMin:W,serviceLevel:sl,wqAllenCunneenMin:wqAC,stable:true};
+ set("rRho",pct(rho));set("rPw",pct(pw));set("rLq",fmt(lq));set("rWq",fmt(wq));set("rL",fmt(L));set("rW",fmt(W));set("rSL",pct(sl));set("rWqAC",fmt(wqAC));
+ const pts=[];for(let i=1;i<=40;i++){const l2=c*mu*0.98*i/40,a2=l2/mu,r2=a2/c,p2=erlangC(a2,c);pts.push([l2,p2*r2/(1-r2)/l2*60])}
+ chart("chartQueue",[{pts,label:tx("Wq مقابل λ","Wq vs λ")}],tx("λ /ساعة","λ /h"),tx("Wq (دقيقة)","Wq (min)"),[[lam,wq]]);
+}
+function calcInv(){
+ const D=num("iD"),So=num("iS"),H=num("iH"),unit=num("iUnit"),lead=num("iLead"),sd=num("iSd"),sl=num("iSL")/100,p=num("iP"),nvM=num("iNvMean"),nvSd=num("iNvSd"),cu=num("iCu"),co=num("iCo");
+ S.inventory=null;
+ if(!(D>0&&So>0&&H>0&&unit>=0&&lead>=0&&sd>=0&&sl>0&&sl<1&&p>0&&nvM>=0&&nvSd>=0&&cu>0&&co>0)){warn("iWarn",T[lang].invalid);["rEOQ","rOrders","rCycle","rInvCost","rInvTotal","rROP","rSafety","rEPQ","rNvQ","rNvCR"].forEach(i=>set(i,"—"));chart("chartInv",[],"Q",tx("$/سنة","$/yr"));return}
+ const eoq=Math.sqrt(2*D*So/H),orders=D/eoq,cycle=365/orders,invCost=D/eoq*So+eoq/2*H,total=invCost+D*unit;
+ const d=D/365,z=normInv(sl),safety=z*sd*Math.sqrt(lead),rop=d*lead+safety;
+ let epq=NaN,msgs=[];
+ if(p>D)epq=Math.sqrt(2*D*So/(H*(1-D/p)));else msgs.push(lang==="ar"?"EPQ غير معرّف: معدل الإنتاج p يجب أن يتجاوز الطلب D.":"EPQ undefined: production rate p must exceed demand D.");
+ if(z<0)msgs.push(lang==="ar"?"مستوى خدمة تحت 50% يعطي مخزون أمان سالباً حسابياً — راجع اختيارك.":"A service level below 50% gives mathematically negative safety stock — review your choice.");
+ warn("iWarn",msgs.join(" "));
+ const cr=cu/(cu+co);let nvQ=nvM+normInv(cr)*nvSd;
+ if(nvQ<0){nvQ=0;msgs.push(lang==="ar"?"كمية بائع الصحف الخام سالبة فقُصّت عند 0.":"Raw newsvendor quantity was negative and was clamped to 0.")}
+ if(rop<0)msgs.push(lang==="ar"?"نقطة إعادة الطلب سالبة بهذه المدخلات — راجع مستوى الخدمة والانحراف.":"Reorder point is negative with these inputs — review service level and variability.");
+ warn("iWarn",msgs.join(" "));
+ S.inventory={D,S:So,H,eoq,ordersPerYear:orders,cycleDays:cycle,orderHoldingCost:invCost,totalCost:total,rop,safetyStock:safety,epq:isFinite(epq)?epq:null,newsvendorQ:nvQ,criticalFractile:cr};
+ set("rEOQ",fmt(eoq));set("rOrders",fmt(orders));set("rCycle",fmt(cycle));set("rInvCost",fmt(invCost));set("rInvTotal",fmt(total));set("rROP",fmt(rop));set("rSafety",fmt(safety));set("rEPQ",fmt(epq));set("rNvQ",fmt(nvQ));set("rNvCR",pct(cr));
+ const pts=[];for(let i=1;i<=40;i++){const q=eoq*2.2*i/40;pts.push([q,D/q*So+q/2*H])}
+ chart("chartInv",[{pts,label:tx("كلفة طلب+احتفاظ","order+holding")}],tx("Q (وحدة)","Q (units)"),tx("$/سنة","$/yr"),[[eoq,invCost]]);
+}
+function calcQuality(){
+ const usl=num("sUSL"),lsl=num("sLSL"),mean=num("sMean"),sd=num("sSd"),n=num("sN"),pbar=num("sPbar"),pn=num("sPn");
+ S.quality=null;
+ if(!(usl>lsl&&isFinite(mean)&&sd>0&&Number.isInteger(n)&&n>=1&&pbar>=0&&pbar<=1&&Number.isInteger(pn)&&pn>=1)){warn("sWarn",T[lang].invalid);["rCp","rCpk","rPpm","rYield","rXU","rXL","rPU","rPL","rARL"].forEach(i=>set(i,"—"));chart("chartQual",[],"x","pdf");return}
+ warn("sWarn",(pbar===0||pbar===1)?(lang==="ar"?"p̄ عند 0 أو 1 يجعل حدود-p صفرية العرض — استخدم بيانات أساسية حقيقية.":"p̄ at 0 or 1 makes p-limits zero-width — use real baseline data."):(pn*pbar<5||pn*(1-pbar)<5)?(lang==="ar"?"تنبيه: np̄ أو n(1−p̄) أقل من 5 — التقريب الطبيعي لحدود-p ضعيف.":"Warning: np̄ or n(1−p̄) below 5 — the normal p-limit approximation is weak."):"");
+ const cp=(usl-lsl)/(6*sd),cpk=Math.min(usl-mean,mean-lsl)/(3*sd);
+ const pOut=normCDF((lsl-mean)/sd)+1-normCDF((usl-mean)/sd),ppm=pOut*1e6,yld=1-pOut;
+ const xu=mean+3*sd/Math.sqrt(n),xl=mean-3*sd/Math.sqrt(n);
+ const pse=Math.sqrt(pbar*(1-pbar)/pn),pu=Math.min(1,pbar+3*pse),pl=Math.max(0,pbar-3*pse);
+ const arl=1/(2*(1-normCDF(3)));
+ S.quality={cp,cpk,ppm,yield:yld,xbarUCL:xu,xbarLCL:xl,pUCL:pu,pLCL:pl,arl0:arl};
+ set("rCp",fmt(cp));set("rCpk",fmt(cpk));set("rPpm",fmt(ppm));set("rYield",pct(yld,3));set("rXU",fmt(xu,4));set("rXL",fmt(xl,4));set("rPU",fmt(pu,4));set("rPL",fmt(pl,4));set("rARL",fmt(arl));
+ const lo=Math.min(lsl,mean-4*sd),hi=Math.max(usl,mean+4*sd),pts=[];
+ for(let i=0;i<=60;i++){const x=lo+(hi-lo)*i/60;pts.push([x,Math.exp(-0.5*((x-mean)/sd)**2)/(sd*Math.sqrt(2*Math.PI))])}
+ const peak=1/(sd*Math.sqrt(2*Math.PI));
+ chart("chartQual",[{pts,label:tx("توزيع طبيعي","normal pdf"),freeBase:true},{pts:[[lsl,0],[lsl,peak]],color:"#fbbf24",label:"LSL"},{pts:[[usl,0],[usl,peak]],color:"#fbbf24",label:"USL"}],"x","pdf",[[mean,peak]]);
+}
+function calcLine(){
+ const avail=num("lAvail"),demand=num("lDemand"),stations=num("lStations"),planned=num("lPlanned"),run=num("lRun"),ideal=num("lIdeal"),total=num("lTotal"),good=num("lGood");
+ const raw=$("lTasks").value.trim();
+ const tasks=raw===""?[]:raw.split(",").map(s=>s.trim());
+ const taskVals=tasks.map(s=>/^\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN);
+ S.line=null;
+ if(!(avail>0&&Number.isInteger(demand)&&demand>0&&Number.isInteger(stations)&&stations>=1&&planned>0&&run>=0&&run<=planned&&ideal>0&&Number.isInteger(total)&&total>0&&Number.isInteger(good)&&good>=0&&good<=total&&taskVals.length>=1&&taskVals.length<=500&&taskVals.every(v=>isFinite(v)&&v>0))){
+  warn("lWarn",T[lang].invalid+(run>planned?(lang==="ar"?" زمن التشغيل لا يتجاوز المخطط.":" Run time cannot exceed planned time."):"")+(good>total?(lang==="ar"?" الجيد لا يتجاوز الكلي.":" Good cannot exceed total."):""));
+  ["rTakt","rWork","rNmin","rEff","rBottle","rCap","rOA","rOP","rOQ","rOEE"].forEach(i=>set(i,"—"));chart("chartLine",[],tx("مهمة","task"),tx("ثانية","s"));return}
+ const takt=avail*60/demand,work=taskVals.reduce((a,b)=>a+b,0),nmin=Math.ceil(work/takt);let bottle=0;taskVals.forEach(v=>{if(v>bottle)bottle=v});
+ const eff=work/(stations*takt);
+ const stationLoad=Math.max(bottle,work/stations),cap=avail*60/stationLoad;
+ const A=run/planned,P=run>0?(ideal*total)/(run*60):0,Q=good/total,oee=A*P*Q;
+ let msgs=[];
+ if(bottle>takt)msgs.push(lang==="ar"?"أطول مهمة تتجاوز التاكت — الطلب غير قابل للتحقيق دون تقسيم المهمة أو توازٍ.":"The longest task exceeds takt — demand is infeasible without splitting the task or parallel stations.");
+ if(eff>1)msgs.push(lang==="ar"?"كفاءة موازنة فوق 100% تعني محطات أقل من اللازم لهذا التاكت.":"Balance efficiency above 100% means too few stations for this takt.");
+ if(P>1)msgs.push(lang==="ar"?"أداء فوق 100% — زمن الدورة المثالي أو العدّ غير متسق.":"Performance above 100% — ideal cycle time or counts are inconsistent.");
+ if(run===0&&total>0)msgs.push(lang==="ar"?"تناقض: إنتاج كلي موجب بلا زمن تشغيل — الأداء غير معرّف وعُرض OEE صفراً.":"Inconsistent: positive total count with zero run time — performance is undefined and OEE is shown as zero.");
+ warn("lWarn",msgs.join(" "));
+ S.line={taktSec:takt,totalWorkSec:work,minStations:nmin,balanceEfficiency:eff,bottleneckSec:bottle,capacityPerShift:cap,availability:A,performance:P,quality:Q,oee,tasks:taskVals};
+ set("rTakt",fmt(takt));set("rWork",fmt(work));set("rNmin",String(nmin));set("rEff",pct(eff));set("rBottle",fmt(bottle));set("rCap",fmt(cap));set("rOA",pct(A));set("rOP",pct(P));set("rOQ",pct(Q));set("rOEE",pct(oee));
+ chart("chartLine",[{pts:taskVals.map((v,i)=>[i+1,v]),dots:true,label:tx("زمن مهمة","task time")},{pts:[[1,takt],[Math.max(2,taskVals.length),takt]],color:"#fbbf24",label:tx("تاكت","takt")}],tx("رقم المهمة","task #"),tx("ثانية","s"));
+}
+function calcLP(){
+ const c1=num("pC1"),c2=num("pC2"),a11=num("pA11"),a12=num("pA12"),b1=num("pB1"),a21=num("pA21"),a22=num("pA22"),b2=num("pB2");
+ S.lp=null;
+ if(![c1,c2,a11,a12,b1,a21,a22,b2].every(v=>isFinite(v)&&v>=0)){warn("pWarn",T[lang].invalid);["rLpX","rLpY","rLpZ","rSlack1","rSlack2","rBinding"].forEach(i=>set(i,"—"));chart("chartLp",[],"x","y");return}
+ if((c1>0&&a11===0&&a21===0)||(c2>0&&a12===0&&a22===0)){
+  warn("pWarn",lang==="ar"?"غير محدود: متغير ذو ربح موجب بلا أي قيد يحدّه.":"Unbounded: a profitable variable has no constraining coefficient.");
+  ["rLpX","rLpY","rLpZ","rSlack1","rSlack2","rBinding"].forEach(i=>set(i,"—"));S.lp={unbounded:true};chart("chartLp",[],"x","y");return}
+ const cand=[[0,0]];
+ if(a11>0)cand.push([b1/a11,0]);if(a12>0)cand.push([0,b1/a12]);
+ if(a21>0)cand.push([b2/a21,0]);if(a22>0)cand.push([0,b2/a22]);
+ const det=a11*a22-a12*a21;
+ if(Math.abs(det)>1e-12*(Math.abs(a11*a22)+Math.abs(a12*a21)))cand.push([(b1*a22-b2*a12)/det,(a11*b2-a21*b1)/det]);
+ const feas=cand.filter(([x,y])=>x>=-1e-9&&y>=-1e-9&&a11*x+a12*y<=b1+1e-7&&a21*x+a22*y<=b2+1e-7).map(([x,y])=>[Math.max(0,x),Math.max(0,y)]);
+ let best=feas[0],bestZ=-Infinity,ties=0;
+ feas.forEach(([x,y])=>{const z=c1*x+c2*y;const tol=isFinite(bestZ)?1e-9*Math.max(1,Math.abs(bestZ)):0;if(z>bestZ+tol){bestZ=z;best=[x,y];ties=1}else if(Math.abs(z-bestZ)<=tol&&(Math.abs(x-best[0])>1e-7||Math.abs(y-best[1])>1e-7))ties++});
+ const [x,y]=best,s1=b1-a11*x-a12*y,s2=b2-a21*x-a22*y;
+ const binding=[];if(Math.abs(s1)<1e-6)binding.push("1");if(Math.abs(s2)<1e-6)binding.push("2");if(x<1e-9)binding.push("x=0");if(y<1e-9)binding.push("y=0");
+ const unboundedRegion=(a11===0&&a21===0)||(a12===0&&a22===0);
+ warn("pWarn",unboundedRegion?(lang==="ar"?"تنبيه: المنطقة الممكنة غير محدودة في اتجاه متغير بلا قيد (هدفه صفر فالقيمة المثلى محدودة، لكن حلولاً مثلى لا نهائية والرسم يعرض رؤوساً منتهية فقط).":"Warning: the feasible region is unbounded along an unconstrained variable (its objective coefficient is zero so the optimum value is finite, but infinitely many optima exist and the chart shows finite vertices only)."):ties>1?(lang==="ar"?"حلول مثلى متعددة — الرأس المعروض أحدها.":"Multiple optima — the shown vertex is one of them."):"");
+ S.lp={x,y,z:bestZ,slack1:s1,slack2:s2,binding,multipleOptima:ties>1};
+ set("rLpX",fmt(x));set("rLpY",fmt(y));set("rLpZ",fmt(bestZ));set("rSlack1",fmt(s1));set("rSlack2",fmt(s2));set("rBinding",binding.join(", ")||"—");
+ const cx=feas.reduce((s,v)=>s+v[0],0)/feas.length,cy=feas.reduce((s,v)=>s+v[1],0)/feas.length;const poly=[...feas].sort((p,q)=>Math.atan2(p[1]-cy,p[0]-cx)-Math.atan2(q[1]-cy,q[0]-cx));
+ chart("chartLp",[{pts:[...poly,poly[0]],dots:true,label:tx("منطقة ممكنة","feasible region")}],"x","y",[[x,y]]);
+}
+const SAMPLE_CSV="period,demand\n1,120\n2,135\n3,128\n4,142\n5,150\n6,147\n7,160\n8,158\n9,171\n10,166\n11,180\n12,188";
+function parseCSV(text){
+ const lines=text.replace(/^\uFEFF/,"").split(/\r?\n/);
+ while(lines.length&&lines[lines.length-1].trim()==="")lines.pop();
+ if(lines.length<6)throw new Error(lang==="ar"?"يلزم ترويسة و5 صفوف على الأقل":"header plus at least 5 rows required");
+ if(lines.length>5001)throw new Error(lang==="ar"?"حد أقصى 5000 صف بيانات":"maximum 5000 data rows");
+ if(lines[0].trim()!=="period,demand")throw new Error(lang==="ar"?"الترويسة يجب أن تكون period,demand بالضبط":"header must be exactly period,demand");
+ const rows=[];let prev=-Infinity;
+ for(let i=1;i<lines.length;i++){
+  const parts=lines[i].split(",");
+  if(parts.length!==2)throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": عمودان فقط":" : exactly two columns"));
+  const ps=parts[0].trim(),ds=parts[1].trim();
+  if(!/^-?\d+$/.test(ps))throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": period عدد صحيح":" : period must be an integer"));
+  if(!/^\d+(\.\d+)?$/.test(ds))throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": demand رقم غير سالب":" : demand must be a non-negative number"));
+  const per=parseInt(ps,10),dem=parseFloat(ds);
+  if(!Number.isSafeInteger(per)||per<0)throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": period عدد صحيح غير سالب آمن":" : period must be a safe non-negative integer"));
+  if(!isFinite(dem)||dem>1e12)throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": demand خارج نطاق آمن":" : demand out of safe range"));
+  if(prev!==-Infinity&&per!==prev+1)throw new Error((lang==="ar"?"السطر ":"line ")+(i+1)+(lang==="ar"?": الفترات متتالية بفارق 1 (فترات متساوية)":" : periods must be consecutive by 1 (equally spaced)"));
+  prev=per;rows.push({period:per,demand:dem});
+ }
+ return rows;
+}
+function metrics(pairs){ // [actual,forecast]
+ const e=pairs.map(([a,f])=>a-f);
+ const rmse=Math.sqrt(e.reduce((s,v)=>s+v*v,0)/e.length);
+ const mae=e.reduce((s,v)=>s+Math.abs(v),0)/e.length;
+ const nz=pairs.filter(([a])=>a!==0);
+ const mape=nz.length?nz.reduce((s,[a,f])=>s+Math.abs((a-f)/a),0)/nz.length*100:NaN;
+ return {rmse,mae,mape,n:pairs.length};
+}
+function calcForecast(){
+ const alpha=num("fAlpha"),beta=num("fBeta");
+ S.forecast=null;
+ if(!(alpha>0&&alpha<=1&&beta>=0&&beta<=1)){warn("fWarn",T[lang].invalid);["rCsvN","rCsvBest","rCsvNext","rCsvRmse"].forEach(i=>set(i,"—"));$("fcTable").innerHTML="";chart("chartCsv",[],tx("فترة","period"),tx("طلب","demand"));return}
+ let rows;
+ try{rows=parseCSV($("csvText").value)}catch(err){
+  warn("fWarn",T[lang].csvBad+err.message);["rCsvN","rCsvBest","rCsvNext","rCsvRmse"].forEach(i=>set(i,"—"));$("fcTable").innerHTML="";chart("chartCsv",[],tx("فترة","period"),tx("طلب","demand"));return}
+ warn("fWarn","");
+ const d=rows.map(r=>r.demand),n=d.length;
+ const methods=[];
+ // naive
+ methods.push({key:"naive",ar:"ساذج",en:"Naive",pairs:d.slice(3).map((a,i)=>[a,d[i+2]]),next:d[n-1]});
+ // MA3
+ if(n>=4)methods.push({key:"ma3",ar:"متوسط متحرك 3",en:"Moving average 3",pairs:d.slice(3).map((a,i)=>[a,(d[i]+d[i+1]+d[i+2])/3]),next:(d[n-3]+d[n-2]+d[n-1])/3});
+ // SES: F2=d1
+ let f=d[0];const sesPairs=[];for(let i=1;i<n;i++){if(i>=3)sesPairs.push([d[i],f]);f=alpha*d[i]+(1-alpha)*f}
+ methods.push({key:"ses",ar:"تمهيد أسّي",en:"Exp. smoothing",pairs:sesPairs,next:f});
+ // Holt
+ let level=d[0],trend=d[1]-d[0];const holtPairs=[];
+ for(let i=1;i<n;i++){if(i>=3)holtPairs.push([d[i],level+trend]);const prevLevel=level;level=alpha*d[i]+(1-alpha)*(level+trend);trend=beta*(level-prevLevel)+(1-beta)*trend}
+ methods.push({key:"holt",ar:"هولت",en:"Holt",pairs:holtPairs,next:level+trend});
+ // linear trend on index 0..n-1, one-step using full-sample fit (labelled in table note via method name)
+ const mx=(n-1)/2,my=d.reduce((a,b)=>a+b,0)/n;
+ let sxy=0,sxx=0;d.forEach((v,i)=>{sxy+=(i-mx)*(v-my);sxx+=(i-mx)**2});
+ const slope=sxy/sxx,intercept=my-slope*mx;
+ const trendPairs=[];for(let i=3;i<n;i++){const m2=i,mx2=(m2-1)/2,my2=d.slice(0,i).reduce((a,b)=>a+b,0)/i;let sxy2=0,sxx2=0;for(let j=0;j<i;j++){sxy2+=(j-mx2)*(d[j]-my2);sxx2+=(j-mx2)**2}const sl2=sxy2/sxx2;trendPairs.push([d[i],my2-sl2*mx2+sl2*i])}
+ methods.push({key:"trend",ar:"اتجاه خطي (نافذة متسعة)",en:"Linear trend (expanding window)",pairs:trendPairs,next:intercept+slope*n});
+ methods.forEach(m=>{m.rawNext=m.next;m.next=Math.max(0,m.next);m.pairs=m.pairs.map(([a,f])=>[a,Math.max(0,f)]);Object.assign(m,metrics(m.pairs))});
+ const best=[...methods].sort((a,b)=>a.rmse-b.rmse)[0];
+ if(best.rawNext<0)warn("fWarn",lang==="ar"?"تنبيه: التنبؤ الخام التالي سالب فقُصّ عند 0 (الطلب لا يسلب).":"Warning: the raw next forecast was negative and was clamped to 0 (demand cannot be negative).");
+ S.forecast={rows:n,best:best.key,bestAr:best.ar,bestEn:best.en,bestNext:best.next,bestRmse:best.rmse,syntheticSample:!!globalThis.__csvSynthetic,evaluationWindow:"common one-step window from period index 3 for all methods",methods:methods.map(m=>({key:m.key,rmse:m.rmse,mae:m.mae,mape:m.mape,next:m.next}))};
+ set("rCsvN",String(n));set("rCsvBest",lang==="ar"?best.ar:best.en);set("rCsvNext",fmt(best.next));set("rCsvRmse",fmt(best.rmse));
+ const head=lang==="ar"?["الطريقة","RMSE","MAE","MAPE %","التالي"]:["Method","RMSE","MAE","MAPE %","Next"];
+ $("fcTable").innerHTML="<tr>"+head.map(h=>'<th scope="col">'+h+"</th>").join("")+"</tr>"+methods.map(m=>"<tr><td>"+(lang==="ar"?m.ar:m.en)+"</td><td>"+fmt(m.rmse)+"</td><td>"+fmt(m.mae)+"</td><td>"+fmt(m.mape)+"</td><td>"+fmt(m.next)+"</td></tr>").join("");
+ chart("chartCsv",[{pts:rows.map(r=>[r.period,r.demand]),dots:true,label:tx("طلب فعلي","actual demand"),freeBase:true},{pts:[[rows[n-1].period,d[n-1]],[rows[n-1].period+1,best.next]],color:"#fbbf24",dots:true,label:tx("تنبؤ تالٍ","next forecast")}],tx("فترة","period"),tx("طلب","demand"));
+}
+const KPI_DEFS=[
+ ["kRho","استغلال الطابور ρ","Queue utilisation ρ",()=>S.queue?pct(S.queue.rho):"—"],
+ ["kWq","انتظار Wq (دقيقة)","Wait Wq (min)",()=>S.queue&&S.queue.stable?fmt(S.queue.wqMin):"—"],
+ ["kSL","مستوى خدمة الطابور","Queue service level",()=>S.queue&&S.queue.stable?pct(S.queue.serviceLevel):"—"],
+ ["kEOQ","EOQ (وحدة)","EOQ (units)",()=>S.inventory?fmt(S.inventory.eoq):"—"],
+ ["kROP","نقطة إعادة الطلب","Reorder point",()=>S.inventory?fmt(S.inventory.rop):"—"],
+ ["kInvCost","كلفة طلب+احتفاظ سنوية $","Annual order+holding cost $",()=>S.inventory?fmt(S.inventory.orderHoldingCost):"—"],
+ ["kCpk","Cpk","Cpk",()=>S.quality?fmt(S.quality.cpk):"—"],
+ ["kPpm","معيب ppm","Defective ppm",()=>S.quality?fmt(S.quality.ppm):"—"],
+ ["kTakt","تاكت (ثانية/وحدة)","Takt (s/unit)",()=>S.line?fmt(S.line.taktSec):"—"],
+ ["kOEE","OEE","OEE",()=>S.line?pct(S.line.oee):"—"],
+ ["kLP","هدف LP الأمثل Z*","LP optimum Z*",()=>S.lp&&!S.lp.unbounded?fmt(S.lp.z):"—"],
+ ["kFc","تنبؤ الطلب التالي","Next demand forecast",()=>S.forecast?fmt(S.forecast.bestNext)+(S.forecast.syntheticSample?(lang==="ar"?" (عيّنة اصطناعية)":" (synthetic sample)"):""):"—"]
+];
+function renderKpis(){
+ const box=$("kpis");box.innerHTML="";
+ KPI_DEFS.forEach(([id,ar,en,get])=>{
+  const div=document.createElement("div");div.className="kpi";
+  const k=document.createElement("div");k.className="k";k.textContent=lang==="ar"?ar:en;
+  const v=document.createElement("div");v.className="v";v.id=id;v.textContent=get();
+  div.append(k,v);box.append(div);
+ });
+}
+function recalc(){calcQueue();calcInv();calcQuality();calcLine();calcLP();calcForecast();renderKpis()}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);log(T[lang].exported+": "+name)}
+$("expJson").addEventListener("click",()=>download("lab31-industrial-operations.json",JSON.stringify({lab:"LAB 31 Industrial Engineering & Operations Research",developer:"Developer Mortada / المطور مرتضى",contact:{instagram:"@hd34",phones:["+17633422732","+447576061496"]},disclaimer:"Educational only — not production, quality, safety or investment certification. Approximations are labelled: Allen-Cunneen queue Wq, normal p-chart limits, balanced-load line efficiency/capacity. Forecast syntheticSample flag states data provenance.",exportedAt:new Date().toISOString(),results:S},null,2),"application/json"));
+$("expCsv").addEventListener("click",()=>{
+ const rows=[["section","metric","value"]];
+ rows.push(["meta","developer","Developer Mortada / المطور مرتضى"],["meta","contact","@hd34 +17633422732 +447576061496"],["meta","disclaimer","Educational only; labelled approximations: Allen-Cunneen, normal p-limits, balanced-load line; forecast syntheticSample flag = provenance"]);
+ const walk=(sec,obj)=>{if(obj===null||obj===undefined){rows.push([sec,"status","invalid-or-unavailable"]);return}Object.entries(obj).forEach(([k,v])=>{
+  if(Array.isArray(v)&&v.length&&typeof v[0]==="object")v.forEach((item,i)=>walk(sec+"."+k+"["+(item.key||i)+"]",item));
+  else if(v!==null&&typeof v==="object")walk(sec+"."+k,v);
+  else rows.push([sec,k,(v===null||v===undefined||(typeof v==="number"&&!isFinite(v)))?"invalid-or-unavailable":Array.isArray(v)?v.join(" "):String(v)])})};
+ Object.entries(S).forEach(([k,v])=>walk(k,v));
+ const csv=rows.map(r=>r.map(c=>'"'+String(c).replace(/"/g,'""')+'"').join(",")).join("\n");
+ download("lab31-industrial-operations.csv",csv,"text/csv");
+});
+function applyLang(l){
+ lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(e=>{e.textContent=l==="ar"?e.dataset.ar:e.dataset.en});
+ $("langAr").setAttribute("aria-pressed",String(l==="ar"));$("langEn").setAttribute("aria-pressed",String(l==="en"));
+ $("sabInput").placeholder=T[l].ask;$("sabInput").setAttribute("aria-label",l==="ar"?"اسأل صابونة AI":"Ask Sabouna AI");
+ $("sabBtn").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",l==="ar"?"صابونة AI":"Sabouna AI");
+ $("csvFile").setAttribute("aria-label",l==="ar"?"استيراد ملف CSV":"Import CSV file");
+ $("sabClose").setAttribute("aria-label",l==="ar"?"إغلاق":"Close");
+ document.title=l==="ar"?"LAB 31 — مختبر الهندسة الصناعية وبحوث العمليات":"LAB 31 — Industrial Engineering & Operations Research Lab";
+ [["chartQueue","رسم انتظار الطابور","Queue waiting chart"],["chartInv","رسم كلفة المخزون","Inventory cost chart"],["chartQual","رسم توزيع الجودة","Quality distribution chart"],["chartLine","رسم أزمنة المهام والتاكت","Task times and takt chart"],["chartLp","رسم منطقة البرمجة الخطية الممكنة","Linear programming feasible region chart"],["chartCsv","رسم الطلب والتنبؤ","Demand and forecast chart"]].forEach(([id,ar,en])=>{const c=$(id);c.setAttribute("role","img");c.setAttribute("aria-label",l==="ar"?ar:en)});
+ renderQuick();recalc();
+}
+$("langAr").addEventListener("click",()=>{applyLang("ar");log(T.ar.lang)});
+$("langEn").addEventListener("click",()=>{applyLang("en");log(T.en.lang)});
+document.querySelectorAll("input,textarea").forEach(e=>{
+ if(e.id==="sabInput"||e.id==="csvFile")return;
+ e.addEventListener("input",()=>{if(e.id==="csvText")globalThis.__csvSynthetic=false;recalc()});
+ e.addEventListener("change",()=>log(T[lang].changed));
+});
+$("csvSample").addEventListener("click",()=>{$("csvText").value=SAMPLE_CSV;globalThis.__csvSynthetic=true;recalc();log(lang==="ar"?"حُمّلت عيّنة اصطناعية موسومة":"Labelled synthetic sample loaded")});
+$("csvFile").addEventListener("change",ev=>{
+ const file=ev.target.files[0];if(!file)return;
+ if(file.size>1048576){log(T[lang].csvBad+(lang==="ar"?"الملف أكبر من 1MB":"file larger than 1MB"));ev.target.value="";return}
+ file.text().then(t=>{$("csvText").value=t;globalThis.__csvSynthetic=false;recalc();log(S.forecast?T[lang].csvOk:T[lang].csvBad)}).catch(()=>log(T[lang].csvBad+"read error"));
+ ev.target.value="";
+});
+function updateScroll(){const h=document.documentElement;const max=h.scrollHeight-h.clientHeight;$("scrollProg").style.width=(max>0?100*h.scrollTop/max:0)+"%"}
+addEventListener("scroll",updateScroll,{passive:true});
+let resizeT;addEventListener("resize",()=>{clearTimeout(resizeT);resizeT=setTimeout(recalc,180)});
+/* Sabouna AI */
+const sabHistory=[];
+function sabMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;const box=$("sabMsgs");box.append(d);while(box.children.length>60)box.firstChild.remove();box.scrollTop=box.scrollHeight;return d}
+function renderQuick(){
+ const qs=lang==="ar"?["ما هذا المختبر؟","اشرح الطوابير","ما أرقامي الحالية؟","كيف أستخدم CSV؟"]:["What is this lab?","Explain queues","What are my current numbers?","How do I use CSV?"];
+ const box=$("sabQuick");box.innerHTML="";
+ qs.forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q;b.addEventListener("click",()=>askSab(q));box.append(b)});
+}
+function forecastAnswer(){
+ const ar=lang==="ar";
+ return (ar?"الصق أو استورد CSV بترويسة period,demand و5 صفوف على الأقل بفترات متتالية؛ يقارن المختبر خمس طرق بـRMSE ويعرض تنبؤ الفترة التالية. ":"Paste or import CSV with header period,demand and at least 5 rows with consecutive periods; the lab compares five methods by RMSE and shows the next forecast. ")+(S.forecast?(ar?`الأفضل حالياً ${S.forecast.bestAr} بتنبؤ تالٍ ${fmt(S.forecast.bestNext)}${S.forecast.syntheticSample?" (من عيّنة اصطناعية موسومة)":""}.`:`Current best is ${S.forecast.bestEn} with next forecast ${fmt(S.forecast.bestNext)}${S.forecast.syntheticSample?" (from the labelled synthetic sample)":""}.`):"");
+}
+function localAnswer(q){
+ const s=q.toLowerCase();
+ const ar=lang==="ar";
+ if(/ما هذا المختبر|what is this lab|هذا المختبر|this lab/.test(s)&&!/رقم|number|current/.test(s))
+  return ar?"هذا LAB 31 ضمن MURTAZA ENGINEERING & TECHNOLOGY LABS: ستة أقسام حقيقية — طوابير M/M/c، مخزون EOQ/EPQ وبائع صحف، جودة SPC، موازنة خط وOEE، برمجة خطية، وتنبؤ CSV. غيّر أي مدخل وتتحدث لوحة التحكم فوراً. المطور مرتضى.":"This is LAB 31 in MURTAZA ENGINEERING & TECHNOLOGY LABS: six real sections — M/M/c queues, EOQ/EPQ and newsvendor inventory, SPC quality, line balancing and OEE, linear programming, and CSV forecasting. Change any input and the dashboard updates instantly. Developer Mortada.";
+ if(/طابور|طوابير|\bqueues?\b|erlang|انتظار الطابور|waiting time|wait probability/.test(s))
+  return (ar?"قسم الطوابير يحسب M/M/c بإرلانغ-C: الاستغلال ρ واحتمال الانتظار وWq ومستوى الخدمة. ":"The queue section computes M/M/c via Erlang-C: utilisation ρ, wait probability, Wq and service level. ")+(S.queue?(ar?`أرقامك: ρ=${pct(S.queue.rho)}`+(S.queue.stable?`، Wq=${fmt(S.queue.wqMin)} دقيقة، مستوى خدمة ${pct(S.queue.serviceLevel)}.`:"، وغير مستقر عند ρ≥1."):("Your numbers: ρ="+pct(S.queue.rho)+(S.queue.stable?", Wq="+fmt(S.queue.wqMin)+" min, service level "+pct(S.queue.serviceLevel)+".":", unstable at ρ≥1."))):"");
+ if(/تنبؤ|forecast|طلب المستقبل|future demand/.test(s))return forecastAnswer();
+ if(/مخزون|\beoq\b|inventory|إعادة الطلب|\brop\b/.test(s))
+  return (ar?"قسم المخزون: EOQ يوازن كلفة الطلب والاحتفاظ، وROP يضيف مخزون أمان بمستوى خدمة، وبائع الصحف لفترة واحدة. ":"Inventory: EOQ balances ordering vs holding cost, ROP adds service-level safety stock, newsvendor covers one period. ")+(S.inventory?(ar?`EOQ=${fmt(S.inventory.eoq)}، ROP=${fmt(S.inventory.rop)}، مخزون أمان=${fmt(S.inventory.safetyStock)}.`:`EOQ=${fmt(S.inventory.eoq)}, ROP=${fmt(S.inventory.rop)}, safety stock=${fmt(S.inventory.safetyStock)}.`):"");
+ if(/جودة العملية|ضبط الجودة|\bcpk\b|\bspc\b|process quality|quality control|معيب|\bppm\b/.test(s))
+  return (ar?"قسم الجودة: Cp يقيس انتشار العملية مقابل المواصفة وCpk يضيف تمركزها، مع ppm بافتراض طبيعية وحدود X̄ وp. ":"Quality: Cp measures spread vs specification and Cpk adds centring, with normal-assumption ppm and X̄/p limits. ")+(S.quality?(ar?`Cp=${fmt(S.quality.cp)}، Cpk=${fmt(S.quality.cpk)}، معيب ${fmt(S.quality.ppm)} ppm.`:`Cp=${fmt(S.quality.cp)}, Cpk=${fmt(S.quality.cpk)}, ${fmt(S.quality.ppm)} ppm defective.`):"");
+ if(/\boee\b|تاكت|\btakt\b|خط الإنتاج|خط انتاج|production line|line balancing|موازنة الخط/.test(s))
+  return (ar?"قسم الخط: التاكت هو إيقاع الطلب، وOEE = توفر × أداء × جودة. ":"Line section: takt is the demand rhythm, and OEE = availability × performance × quality. ")+(S.line?(ar?`تاكت=${fmt(S.line.taktSec)} ثانية، OEE=${pct(S.line.oee)}، سعة=${fmt(S.line.capacityPerShift)} وحدة/وردية (حمل متوازن موسوم).`:`Takt=${fmt(S.line.taktSec)} s, OEE=${pct(S.line.oee)}, capacity=${fmt(S.line.capacityPerShift)} units/shift (labelled balanced load).`):"");
+ if(/برمجة خطية|linear programming|\blp\b|optimum/.test(s))
+  return (ar?"البرمجة الخطية هنا تعظّم هدفاً بمتغيرين وقيدين بتعداد رؤوس المنطقة الممكنة بالضبط. ":"Linear programming here maximises a two-variable, two-constraint objective by exact feasible-vertex enumeration. ")+(S.lp&&!S.lp.unbounded?(ar?`الأمثل x=${fmt(S.lp.x)}، y=${fmt(S.lp.y)}، Z=${fmt(S.lp.z)}.`:`Optimum x=${fmt(S.lp.x)}, y=${fmt(S.lp.y)}, Z=${fmt(S.lp.z)}.`):S.lp?(ar?"النموذج الحالي غير محدود.":"The current model is unbounded."):"");
+ if(/\bcsv\b|تنبؤ|forecast/.test(s))return forecastAnswer();
+ if(/رقم|أرقام|current|dashboard|لوحة|number/.test(s)){
+  const parts=[];
+  if(S.queue)parts.push("ρ="+pct(S.queue.rho));
+  if(S.inventory)parts.push("EOQ="+fmt(S.inventory.eoq));
+  if(S.quality)parts.push("Cpk="+fmt(S.quality.cpk));
+  if(S.line)parts.push("OEE="+pct(S.line.oee));
+  if(S.lp&&!S.lp.unbounded)parts.push("Z*="+fmt(S.lp.z));
+  if(S.forecast)parts.push((ar?"تنبؤ تالٍ=":"next forecast=")+fmt(S.forecast.bestNext)+(S.forecast.syntheticSample?(ar?" (عيّنة اصطناعية)":" (synthetic sample)"):""));
+  return (ar?"أرقام لوحتك الحالية: ":"Your current dashboard numbers: ")+parts.join(" · ");
+ }
+ if(/تواصل|contact|انست|instagram|هاتف|phone/.test(s))
+  return ar?"المطور مرتضى — إنستغرام @hd34، هاتف +17633422732 و+447576061496.":"Developer Mortada — Instagram @hd34, phone +17633422732 and +447576061496.";
+ if(/كيف أستخدم|كيف استخدم|طريقة الاستخدام|how (do i|to) use|how to use/.test(s))
+  return ar?"غيّر أي مدخل في الأقسام الستة فتتحدث النتائج واللوحة والرسوم فوراً، صدّر JSON/CSV من اللوحة، والصق CSV في قسم التنبؤ. كل قسم يذكر حدود نموذجه.":"Change any input in the six sections and results, dashboard and charts update instantly; export JSON/CSV from the dashboard; paste CSV in the forecast section. Each section states its model limits.";
+ return null;
+}
+async function askSab(q){
+ if(!q.trim())return;
+ sabMsg(q,"user");const priorHistory=sabHistory.slice(-10);sabHistory.push({role:"user",content:q});
+ const local=localAnswer(q);
+ if(local){sabMsg(local,"bot");sabHistory.push({role:"assistant",content:local});return}
+ const thinking=sabMsg(T[lang].thinking,"bot");
+ try{
+  const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),25000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,body:JSON.stringify({message:q,project:"LAB 31 Industrial Engineering & Operations Research Lab",lang,history:priorHistory})});
+  clearTimeout(timer);
+  const data=await res.json().catch(()=>({}));
+  const reply=(res.ok&&data.reply)?data.reply:T[lang].unavail;
+  thinking.textContent=reply;sabHistory.push({role:"assistant",content:reply});
+ }catch(e){thinking.textContent=T[lang].unavail}
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;
+}
+$("sabBtn").addEventListener("click",()=>{
+ const p=$("sabPanel"),open=!p.classList.contains("open");
+ p.classList.toggle("open",open);$("sabBtn").setAttribute("aria-expanded",String(open));
+ if(open&&!$("sabMsgs").children.length)sabMsg(T[lang].hello,"bot");
+ if(open)$("sabInput").focus();
+});
+$("sabClose").addEventListener("click",()=>{$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()});
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();const v=$("sabInput").value;$("sabInput").value="";askSab(v)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open")){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus()}});
+function moveEyes(x,y){
+ const r=$("sabBtn").getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy)||1,m=Math.min(4,d/40);
+ document.querySelectorAll(".pupil").forEach(p=>p.style.transform=`translate(${dx/d*m}px,${dy/d*m}px)`);
+}
+addEventListener("pointermove",e=>moveEyes(e.clientX,e.clientY),{passive:true});
+addEventListener("touchmove",e=>{if(e.touches[0])moveEyes(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+/* Hero animation: factory flow — queue dots, stations, bars (visible immediately, no touch needed) */
+(function(){
+ const cv=$("heroCanvas"),g=cv.getContext("2d");
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ let W=0,H=0,t0=performance.now(),running=false;
+ function size(){const dpr=Math.min(devicePixelRatio||1,1.5);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);if(reduced)frame(performance.now())}
+ addEventListener("resize",size);
+ function frame(now){
+  const t=(now-t0)/1000;g.clearRect(0,0,W,H);
+  const grad=g.createLinearGradient(0,0,W,H);grad.addColorStop(0,"rgba(52,211,153,.14)");grad.addColorStop(.5,"rgba(125,211,252,.10)");grad.addColorStop(1,"rgba(192,132,252,.16)");
+  g.fillStyle=grad;g.fillRect(0,0,W,H);
+  // conveyor line
+  const y=H*0.62;g.strokeStyle="rgba(125,211,252,.55)";g.lineWidth=3;g.beginPath();g.moveTo(W*0.04,y);g.lineTo(W*0.96,y);g.stroke();
+  // stations
+  for(let i=0;i<4;i++){const x=W*(0.18+i*0.21),bob=Math.sin(t*2+i)*5;
+   g.strokeStyle=["#34d399","#7dd3fc","#c084fc","#fbbf24"][i];g.lineWidth=2.4;
+   g.strokeRect(x-34,y-64+bob,68,52);
+   g.beginPath();g.arc(x,y-38+bob,13,0,7);g.stroke();
+   g.beginPath();g.moveTo(x,y-25+bob);g.lineTo(x,y-12+bob);g.stroke();}
+  // moving units on conveyor
+  for(let i=0;i<14;i++){const x=W*0.04+((t*46+i*(W*0.92/14))%(W*0.92));
+   g.fillStyle=i%3===0?"#fbbf24":i%3===1?"#34d399":"#7dd3fc";
+   g.beginPath();g.arc(x,y-9,6.5,0,7);g.fill();
+   g.fillStyle="rgba(255,255,255,.85)";g.beginPath();g.arc(x-2,y-11,2,0,7);g.fill();}
+  // queue dots waiting left
+  for(let i=0;i<6;i++){const x=W*0.06+i*17,yy=H*0.30+Math.sin(t*3+i*0.9)*4;
+   g.fillStyle="#f472b6";g.beginPath();g.arc(x,yy,5.5,0,7);g.fill();}
+  // rising bars right
+  for(let i=0;i<7;i++){const bh=26+34*(0.5+0.5*Math.sin(t*1.7+i*0.8)),x=W*0.74+i*(W*0.035);
+   g.fillStyle="rgba(125,211,252,.75)";g.fillRect(x,H*0.42-bh,W*0.022,bh);}
+  // orbit ring
+  g.strokeStyle="rgba(192,132,252,.6)";g.lineWidth=2;g.beginPath();
+  g.ellipse(W/2,H*0.34,W*0.30,H*0.20,t*0.25,0,7);g.stroke();
+  if(!reduced&&!document.hidden){requestAnimationFrame(frame)}else{running=false}
+ }
+ function start(){if(running)return;running=true;requestAnimationFrame(frame)}
+ size();start();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!reduced)start()});
+})();
+$("csvText").value=SAMPLE_CSV;globalThis.__csvSynthetic=true;
+applyLang("ar");updateScroll();
+log(T.ar.ready);
+</script>
+</body>
+</html>
